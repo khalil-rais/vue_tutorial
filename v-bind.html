@@ -1,6 +1,3 @@
-
-Result Size: 517 x 690
-
 <!DOCTYPE html>
 
 <html>
@@ -20,9 +17,11 @@ Result Size: 517 x 690
 </head>
 
 <body>
-<h1>'v-bind' Image Source Example</h1>
+<h1>'v-bind' Font Size Example</h1>
+<p>The browser sets the font-size based on the value of 'size' in the Vue instance.</p>
 
 <div id="app">
+    <div v-bind:style="{ fontSize: size }">Text example</div>
     <p>The browser finds the 'src' attribute value from the Vue instance with the use of 'v-bind'.</p>
     <img v-bind:src="url">
 </div>
@@ -33,7 +32,8 @@ Result Size: 517 x 690
     const app = Vue.createApp({
         data() {
             return {
-                url: "./img/img_beach3.jpg"
+                url: "./img/img_beach3.jpg",
+                size: '28px'
             }
         }
     })
