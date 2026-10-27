@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Typewriters</title>
+    <title>My first Vue page</title>
     <style>
         #app {
             border: dashed black 1px;
@@ -14,16 +14,23 @@
 </head>
 <body>
 
-<h1>Example with 'v-if' and 'v-else'</h1>
+<h1>Example with 'v-if', 'v-else-if' and 'v-else'</h1>
 
-<p>Try changing the 'typewritersInStock' value in the Vue instance from 'true' to 'false' and run the code again.</p>
+<p>Try changing the 'typewriterCount' value in the Vue instance to '0' or '5' and run the code again.</p>
+
+<h2>We sell typewriters</h2>
+
+<img src="img/img_typewriter.jpeg" alt="typewriter" width="202" height="135">
 
 <div id="app">
-    <p v-if="typewriterCount>0">
-        in stock
+    <p v-if="typewriterCount>3">
+        In stock
+    </p>
+    <p v-else-if="typewriterCount>0">
+        Very few left!
     </p>
     <p v-else>
-        not in stock
+        Not in stock
     </p>
 </div>
 
