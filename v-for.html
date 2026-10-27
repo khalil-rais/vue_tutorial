@@ -11,22 +11,37 @@
             flex-wrap: wrap;
             justify-content: space-around;
         }
-        img {
-            width: 70px;
+
+        figure {
+            width: 80px;
+            padding: 10px;
             margin: 10px;
+            background-color: lightskyblue;
+            border-radius: 5px;
+        }
+
+        figcaption {
+            text-align: center;
+        }
+
+        img {
+            width: 100%;
         }
     </style>
 </head>
 <body>
 
-<h1>Example 'v-for' to create images</h1>
-<p>The 'v-for' directive is used to create images based on the 'manyFoods' array in the Vue instance.</p>
+<h1>Example 'v-for' to create images and text</h1>
+<p>The 'v-for' directive is used to create images and text based on the 'manyFoods' array in the Vue instance.</p>
 
 <div id="app">
-
     <div>
-        <img v-for="x in manyFoods" v-bind:src="x">
+        <figure v-for="x in manyFoods">
+            <img v-bind:src="x.url">
+            <figcaption>{{ x.name }}</figcaption>
+        </figure>
     </div>
+
 
 </div>
 
@@ -37,13 +52,13 @@
         data() {
             return {
                 manyFoods: [
-                    'img/img_burrito.svg',
-                    'img/img_salad.svg',
-                    'img/img_cake.svg',
-                    'img/img_soup.svg',
-                    'img/img_fish.svg',
-                    'img/img_pizza.svg',
-                    'img/img_rice.svg'
+                    {name: 'Burrito', url: 'img/img_burrito.svg'},
+                    {name: 'Salad', url: 'img/img_salad.svg'},
+                    {name: 'Cake', url: 'img/img_cake.svg'},
+                    {name: 'Soup', url: 'img/img_soup.svg'},
+                    {name: 'Fish', url: 'img/img_fish.svg'},
+                    {name: 'Pizza', url: 'img/img_pizza.svg'},
+                    {name: 'Rice', url: 'img/img_rice.svg'}
                 ]
             }
         }
