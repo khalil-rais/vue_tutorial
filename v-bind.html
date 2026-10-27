@@ -33,8 +33,8 @@
     <div v-bind:style="{ backgroundColor: isImportant ? 'lightcoral' : 'lightgray' }">
         Conditional background color
     </div>
-    <div v-bind:class="{ myClass: true }">
-        Importance visualized by background color
+    <div v-bind:class="{ myClass: isImportant }">
+        The class is set conditionally to change the background color
     </div>
 </div>
 
@@ -47,7 +47,7 @@
                 url: "./img/img_beach3.jpg",
                 size: '28',
                 bgVal: 180,
-                isImportant: true
+                isImportant: false
             }
         }
     })
