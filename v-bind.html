@@ -1,57 +1,43 @@
 <!DOCTYPE html>
-
 <html>
-
 <head>
-    <title>'v-bind' Image Source Example</title>
+    <title>Typewriters</title>
     <style>
-        .img-container {
+        #app {
             border: dashed black 1px;
-            width: 250px;
-            padding: 0 10px 10px 10px;
-        }
-        img {
-            width: 100%;
-        }
-        .myClass {
-            background-color: lightcoral;
+            width: 130px;
+            padding-left: 20px;
+            font-weight: bold;
+            background-color: lightgreen;
         }
     </style>
 </head>
-
 <body>
-<h1>'v-bind' Font Size Example</h1>
-<p>The browser sets the font-size based on the value of 'size' in the Vue instance.</p>
+
+<h1>Example with 'v-if' and 'v-else'</h1>
+
+<p>Try changing the 'typewritersInStock' value in the Vue instance from 'true' to 'false' and run the code again.</p>
 
 <div id="app">
-    <div v-bind:style="{ 'font-size': size + 'px' }">Text example</div>
-    <div class="img-container">
-        <p>The browser finds the 'src' attribute value from the Vue instance with the use of 'v-bind'.</p>
-        <img v-bind:src="url">
-    </div>
-    <div v-bind:style="{ backgroundColor: 'hsl('+bgVal + ',80%,80%)' }">Notice the background color on this div tag.</div>
-    <div v-bind:style="{ backgroundColor: isImportant ? 'lightcoral' : 'lightgray' }">
-        Conditional background color
-    </div>
-    <div :class="{ myClass: isImportant }">
-        The class is set conditionally to change the background color
-    </div>
+    <p v-if="typewritersInStock">
+        in stock
+    </p>
+    <p v-else>
+        not in stock
+    </p>
 </div>
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-
 <script>
     const app = Vue.createApp({
         data() {
             return {
-                url: "./img/img_beach3.jpg",
-                size: '28',
-                bgVal: 180,
-                isImportant: false
+                typewritersInStock: true
             }
         }
     })
     app.mount('#app')
 </script>
+
 </body>
 </html>
