@@ -27,6 +27,9 @@
         <img v-bind:src="url">
     </div>
     <div v-bind:style="{ backgroundColor: 'hsl('+bgVal + ',80%,80%)' }">Notice the background color on this div tag.</div>
+    <div v-bind:style="{ backgroundColor: isImportant ? 'lightcoral' : 'lightgray' }">
+        Conditional background color
+    </div>
 </div>
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
@@ -37,7 +40,8 @@
             return {
                 url: "./img/img_beach3.jpg",
                 size: '28',
-                bgVal: 180
+                bgVal: 180,
+                isImportant: true
             }
         }
     })
