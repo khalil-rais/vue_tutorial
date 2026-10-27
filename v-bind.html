@@ -5,7 +5,7 @@
 <head>
     <title>'v-bind' Image Source Example</title>
     <style>
-        #app {
+        .img-container {
             border: dashed black 1px;
             width: 250px;
             padding: 0 10px 10px 10px;
@@ -22,8 +22,11 @@
 
 <div id="app">
     <div v-bind:style="{ 'font-size': size + 'px' }">Text example</div>
-    <p>The browser finds the 'src' attribute value from the Vue instance with the use of 'v-bind'.</p>
-    <img v-bind:src="url">
+    <div class="img-container">
+        <p>The browser finds the 'src' attribute value from the Vue instance with the use of 'v-bind'.</p>
+        <img v-bind:src="url">
+    </div>
+    <div v-bind:style="{ backgroundColor: 'hsl('+bgVal + ',80%,80%)' }">Notice the background color on this div tag.</div>
 </div>
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
@@ -33,7 +36,8 @@
         data() {
             return {
                 url: "./img/img_beach3.jpg",
-                size: '28'
+                size: '28',
+                bgVal: 180
             }
         }
     })
