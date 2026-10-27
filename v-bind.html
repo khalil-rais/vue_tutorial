@@ -19,7 +19,7 @@
 <p>Try changing the 'typewritersInStock' value in the Vue instance from 'true' to 'false' and run the code again.</p>
 
 <div id="app">
-    <p v-if="typewritersInStock">
+    <p v-if="typewriterCount>0">
         in stock
     </p>
     <p v-else>
@@ -32,7 +32,7 @@
     const app = Vue.createApp({
         data() {
             return {
-                typewritersInStock: true
+                typewriterCount: 3
             }
         }
     })
