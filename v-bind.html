@@ -33,7 +33,7 @@
     <div v-bind:style="{ backgroundColor: isImportant ? 'lightcoral' : 'lightgray' }">
         Conditional background color
     </div>
-    <div v-bind:class="{ myClass: isImportant }">
+    <div :class="{ impClass: isImportant }">
         The class is set conditionally to change the background color
     </div>
 </div>
