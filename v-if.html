@@ -5,10 +5,13 @@
     <style>
         #app {
             border: dashed black 1px;
-            width: 160px;
-            padding: 0 20px;
+            width: 130px;
+            padding: 0 20px 20px 20px;
             font-weight: bold;
             background-color: lightgreen;
+        }
+        img {
+            width: 100%;
         }
     </style>
 </head>
@@ -21,11 +24,15 @@
 <p>Remove 'pizza' from the 'text' property inside the Vue instance, click 'Run' and see what happens.</p>
 
 <div id="app">
-    <p v-if="text.includes('pizza')">The text includes the word 'pizza'</p>
+    <div v-if="text.includes('pizza')">
+        <p>The text includes the word 'pizza'</p>
+        <img src="img/img_pizza.svg">
+    </div>
     <p v-else>The word 'pizza' is not found in the text</p>
 </div>
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
 <script>
     const app = Vue.createApp({
         data() {
@@ -34,7 +41,9 @@
             }
         }
     })
+
     app.mount('#app')
+
 </script>
 
 </body>
