@@ -39,14 +39,14 @@
 </head>
 <body>
 
-<h1>Example: Light Switch</h1>
-<p>The v-on directive is used on the button tag to listen to the 'click' event. When the 'click' event occurs the 'lightOn' data property is toggled between 'true' and 'false', making the yellow div behind the lightbulb visible/hidden.</p>
+<h1>Example: v-on Shorthand '@'</h1>
+<p>With the v-on shorthand we can write '@:click' instead of 'v-on:click'.</p>
 <div id="app">
     <div id="lightDiv">
         <div v-show="lightOn"></div>
         <img src="img/img_lightBulb.svg">
     </div>
-    <button v-on:click=" lightOn =! lightOn ">Switch light</button>
+    <button @:click=" lightOn =! lightOn ">Switch light</button>
 </div>
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
