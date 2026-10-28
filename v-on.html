@@ -1,32 +1,31 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Moose count</title>
+    <title>Passing The Event Object + Other Argument</title>
     <style>
         #app {
             border: dashed black 1px;
             width: 450px;
             padding: 20px;
         }
-        img {
+        #app img {
             width: 100%;
         }
-        button {
-            margin: 10px;
-            padding: 5px 10px;
+        #green {
+            background-color: lightgreen;
+            display: inline-block;
         }
     </style>
 </head>
 <body>
 
-<h1>Example: Passing Arguments with Methods</h1>
-
+<h1>Example: Passing an Argument and the Event Object with a Method</h1>
+<p>In this example we see that it is possible to send both the event object and a text as an argument with a method. To do this we must use the reserved name for event methods: '$event'.</p>
+<p>Click on the tiger image:</p>
 <div id="app">
-    <img src="img/img_moose.jpg" width="770" height="549">
-    <p>{{ "Moose count: " + count }}</p>
-    <button v-on:click="addMoose(1)">+1</button>
-    <button v-on:click="addMoose(5)">+5</button>
-    <button v-on:click="addMoose(-1)">-1</button>
+    <img src="img/img_tiger_square.jpeg" id="tiger" v-on:click="myMethod($event,'Hello')" width="733" height="733">
+    <p>Here is the message sent with the method, and the id of the img tag:</p>
+    <p id="green">"{{ msgAndId }}"</p>
 </div>
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
@@ -34,13 +33,13 @@
     const app = Vue.createApp({
         data() {
             return {
-                count: 0
+                msgAndId: ''
             }
         },
         methods: {
-            addMoose(number) {
-                this.count+=number
-                /* the same as this.count=this.count+number */
+            myMethod(e,msg) {
+                this.msgAndId =  msg + ', '
+                this.msgAndId += e.target.id
             }
         }
     })
