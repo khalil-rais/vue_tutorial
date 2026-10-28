@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-
 <html>
 <head>
-    <title>Count Moose</title>
+    <title>Moose count</title>
     <style>
         #app {
             border: dashed black 1px;
@@ -12,15 +11,22 @@
         img {
             width: 100%;
         }
+        button {
+            margin: 10px;
+            padding: 5px 10px;
+        }
     </style>
 </head>
-
 <body>
-<h1>Example: Count Moose</h1>
+
+<h1>Example: Passing Arguments with Methods</h1>
+
 <div id="app">
     <img src="img/img_moose.jpg" width="770" height="549">
     <p>{{ "Moose count: " + count }}</p>
-    <button v-on:click="count++">Count moose</button>
+    <button v-on:click="addMoose(1)">+1</button>
+    <button v-on:click="addMoose(5)">+5</button>
+    <button v-on:click="addMoose(-1)">-1</button>
 </div>
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
@@ -30,10 +36,16 @@
             return {
                 count: 0
             }
+        },
+        methods: {
+            addMoose(number) {
+                this.count+=number
+                /* the same as this.count=this.count+number */
+            }
         }
     })
     app.mount('#app')
 </script>
+
 </body>
 </html>
-
