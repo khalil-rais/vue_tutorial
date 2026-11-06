@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Mouse Pointer Position</title>
+    <title>Event Modifiers Combined</title>
     <style>
         #app {
             border: black dashed 1px;
@@ -22,11 +22,11 @@
 </head>
 <body>
 
-<h1>Example: 'S' Key Generates Alert</h1>
+<h1>Example: 'S' and 'Ctrl' Combination Generates Alert</h1>
 
 <div id="app">
-    <p>The 'S' key generates an alert:</p>
-    <textarea cols="20" rows="3" v-on:keydown.s="createAlert" placeholder="Start writing.."></textarea>
+    <p>Press 'Ctrl' and 'S' in combination to generate an alert:</p>
+    <textarea cols="20" rows="3" v-on:keydown.ctrl.s="createAlert" placeholder="Start writing.."></textarea>
 </div>
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
@@ -34,7 +34,7 @@
     const app = Vue.createApp({
         methods: {
             createAlert(evt) {
-                alert("You pressed the 'S' key!");
+                alert("You pressed the 'S' and 'Ctrl' keys, in combination!")
             }
         }
     })
