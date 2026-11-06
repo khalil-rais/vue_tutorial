@@ -18,11 +18,12 @@
 </head>
 <body>
 
-<h1>Example: Right Mouse Button Event</h1>
+<h1>Example</h1>
+<p>Click right mouse button in combination with the 'ctrl' key to change color in the DIV element.</p>
 
 <div id="app">
-    <div v-on:click.right="changeColor" v-bind:style="{ backgroundColor:'hsl('+bgColor+',80%,80%)' }">
-        <p>Press right mouse button here.</p>
+    <div v-on:click.right.ctrl="changeColor" v-bind:style="{ backgroundColor:'hsl('+bgColor+',80%,80%)' }">
+        <p>Press 'ctrl' key and click right mouse button here.</p>
     </div>
 </div>
 
