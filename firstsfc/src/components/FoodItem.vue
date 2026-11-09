@@ -12,6 +12,7 @@
 <script>
   export default {
     props: ['foodName', 'foodDesc', 'isFavorite'],
+    emits: ['toggle-favorite'],
     data() {
       return {
       }
