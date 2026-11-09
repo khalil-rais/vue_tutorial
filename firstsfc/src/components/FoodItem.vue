@@ -16,8 +16,16 @@ export default {
       type: String,
       required: true
     },
-    foodDesc: String,
-    isFavorite: Boolean
+    foodDesc: {
+      type: String,
+      required: false,
+      default: 'This is the default description.'
+    },
+    isFavorite: {
+      type: Boolean,
+      required: false,
+      default: false
+    }
   }
 }
 </script>
