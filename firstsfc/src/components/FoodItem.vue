@@ -2,7 +2,7 @@
   <div>
     <h2>
       {{ foodName }}
-      <img src="/img_quality.svg" v-show="foodIsFavorite">
+      <img src="/img_quality.svg" v-show="isFavorite">
     </h2>
     <p>{{ foodDesc }}</p>
     <button v-on:click="toggleFavorite">Favorite</button>
@@ -14,12 +14,11 @@
     props: ['foodName', 'foodDesc', 'isFavorite'],
     data() {
       return {
-        foodIsFavorite: this.isFavorite
       }
     },
     methods: {
       toggleFavorite() {
-        this.$emit('toggle-Favorite');
+        this.$emit('toggle-Favorite', this.foodName);
       }
     }
   }

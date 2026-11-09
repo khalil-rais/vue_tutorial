@@ -52,8 +52,11 @@
       removeItem() {
         this.foods.splice(1,1);
       },
-      receiveEmit() {
-        alert('Hello World!');
+      receiveEmit(foodId) {
+        const foundFood = this.foods.find(
+            food => food.name === foodId
+        );
+        foundFood.favorite = !foundFood.favorite;
       }
     }
   }
