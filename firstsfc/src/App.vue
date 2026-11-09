@@ -5,6 +5,7 @@
         v-for="x in items"
         :key="x"
         :item-name="x"
+        style="background-color: lightgreen;"
     />
   </ul>
   <input v-model="newItem">
