@@ -9,7 +9,9 @@
         :key="x.name"
         :food-name="x.name"
         :food-desc="x.desc"
-        :is-favorite="x.favorite"/>
+        :is-favorite="x.favorite"
+        @toggle-favorite="receiveEmit"
+    />
   </div>
 </template>
 
@@ -49,6 +51,9 @@
     methods: {
       removeItem() {
         this.foods.splice(1,1);
+      },
+      receiveEmit() {
+        alert('Hello World!');
       }
     }
   }

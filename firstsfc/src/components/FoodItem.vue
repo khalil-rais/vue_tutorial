@@ -19,7 +19,7 @@
     },
     methods: {
       toggleFavorite() {
-        this.foodIsFavorite = !this.foodIsFavorite;
+        this.$emit('toggle-Favorite');
       }
     }
   }
