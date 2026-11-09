@@ -10,7 +10,12 @@
 
 <script>
 export default {
-  props: ['foodName','foodDesc','isFavorite']
+  // props: ['foodName','foodDesc','isFavorite']
+  props: {
+    foodName: String,
+    foodDesc: String,
+    isFavorite: Boolean
+  }
 }
 </script>
 
