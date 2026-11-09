@@ -2,9 +2,10 @@
   <div>
     <h2>
       {{ foodName }}
-      <img src="/img_quality.svg" v-show="isFavorite">
+      <img src="/img_quality.svg" v-show="foodIsFavorite">
     </h2>
     <p>{{ foodDesc }}</p>
+    <button v-on:click="toggleFavorite">Favorite</button>
   </div>
 </template>
 
@@ -21,7 +22,7 @@ export default {
       required: false,
       default: 'This is the default description.',
       validator: function(value) {
-        if( 20<value.length && value.length<50 ) {
+        if( 20<value.length && value.length<200 ) {
           return true;
         }
         else {
@@ -33,6 +34,16 @@ export default {
       type: Boolean,
       required: false,
       default: false
+    }
+  },
+  data() {
+    return {
+      foodIsFavorite: this.isFavorite
+    }
+  },
+  methods: {
+    toggleFavorite() {
+      this.foodIsFavorite = !this.foodIsFavorite;
     }
   }
 }
