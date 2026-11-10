@@ -1,10 +1,10 @@
 <template>
   <h3>Component</h3>
   <div>
-    <slot></slot>
+    <slot name="topSlot"></slot>
   </div>
   <div>
-    <slot></slot>
+    <slot name="bottomSlot"></slot>
   </div>
 </template>
 
