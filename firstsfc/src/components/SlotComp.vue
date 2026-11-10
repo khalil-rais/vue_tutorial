@@ -1,7 +1,11 @@
 <template>
   <slot
-      staticText="This text is static"
-      :dynamicText="text"
+      name="leftSlot"
+      :text="leftText"
+  ></slot>
+  <slot
+      name="rightSlot"
+      :text="rightText"
   ></slot>
 </template>
 
@@ -9,7 +13,8 @@
 export default {
   data() {
     return {
-      text: 'This text is from the data property'
+      leftText: 'This text belongs to the LEFT slot.',
+      rightText: 'This text belongs to the RIGHT slot.'
     }
   }
 }
