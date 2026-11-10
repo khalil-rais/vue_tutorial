@@ -1,7 +1,7 @@
 <template>
   <h3>Component</h3>
   <div>
-    <slot name="topSlot"></slot>
+    <slot></slot>
   </div>
   <div>
     <slot name="bottomSlot"></slot>
