@@ -1,30 +1,38 @@
-
-
 <template>
-  <h1>Named Scoped Slots</h1>
-  <p>Named scoped slots "leftSlot" and "rightSlot" send different data to App.vue from the SlotComp.vue component.</p>
-  <hr>
-  <slot-comp>
-    <template #leftSlot="leftProps">
-      <div>{{ leftProps.text }}</div>
-    </template>
-    <template #rightSlot="rightProps">
-      <div>{{ rightProps.text }}</div>
-    </template>
-  </slot-comp>
+  <h1>Dynamic Components</h1>
+  <p>App.vue switches between which component to show.</p>
+  <button @click="toggleValue = !toggleValue">Switch component</button>
+  <component :is="activeComp"></component>
 </template>
 
-<script></script>
+<script>
+export default {
+  data () {
+    return {
+      toggleValue: true
+    }
+  },
+  computed: {
+    activeComp() {
+      if(this.toggleValue) {
+        return 'comp-one'
+      }
+      else {
+        return 'comp-two'
+      }
+    }
+  }
+}
+</script>
 
 <style>
 #app {
-  width: 300px;
+  width: 350px;
+  margin: 10px;
 }
 #app > div {
-  display: inline-block;
-  background-color: lightgreen;
-  width: 100px;
+  border: solid black 2px;
   padding: 10px;
-  margin: 10px;
+  margin-top: 10px;
 }
 </style>
