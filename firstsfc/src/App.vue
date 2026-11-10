@@ -1,9 +1,11 @@
 <template>
   <h1>Dynamic Components</h1>
-  <p>With &lt;KeepAlive include="CompOne,CompThree"&gt; only the "CompOne" and "CompThree" components will remember the user input.</p>
-  <button @click="compNbr++">Next component</button>
-  <KeepAlive include="CompOne,CompThree">
-    <component :is="activeComp"></component>
+  <p>With &lt;KeepAlive :max="2"&gt; only the last two visited components will remember the user input.</p>
+  <label><input type="radio" name="rbgComp" v-model="compName" :value="'comp-one'"> One</label>
+  <label><input type="radio" name="rbgComp" v-model="compName" :value="'comp-two'"> Two</label>
+  <label><input type="radio" name="rbgComp" v-model="compName" :value="'comp-three'"> Three</label>
+  <KeepAlive :max="2">
+    <component :is="compName"></component>
   </KeepAlive>
 </template>
 
@@ -11,27 +13,7 @@
 export default {
   data () {
     return {
-      compNbr: 1
-    }
-  },
-  watch: {
-    compNbr(val) {
-      if(val>3) {
-        this.compNbr = 1;
-      }
-    }
-  },
-  computed: {
-    activeComp() {
-      if(this.compNbr === 1) {
-        return 'comp-one'
-      }
-      else if(this.compNbr === 2) {
-        return 'comp-two'
-      }
-      else {
-        return 'comp-three'
-      }
+      compName: 'comp-one'
     }
   }
 }
@@ -49,5 +31,12 @@ export default {
 }
 h2 {
   text-decoration: underline;
+}
+label {
+  display: inline-block;
+  padding: 5px;
+}
+label:hover {
+  cursor: pointer;
 }
 </style>
