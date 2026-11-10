@@ -1,6 +1,8 @@
 <template>
   <div>
-    <slot></slot>
+    <slot>
+      <h4>This is fallback content</h4>
+    </slot>
   </div>
 </template>
 
@@ -15,9 +17,12 @@ div {
   border-radius: 10px;
   border: solid black 2px;
   margin: 10px;
-  padding: 20px 10px 0 10px;
+  padding: 0px 10px 0 10px;
 }
 div:hover {
   box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+}
+h4 {
+  color: rgb(159, 0, 0);
 }
 </style>
