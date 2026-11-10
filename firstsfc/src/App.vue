@@ -35,4 +35,7 @@ export default {
   padding: 10px;
   margin-top: 10px;
 }
+h2 {
+  text-decoration: underline;
+}
 </style>
