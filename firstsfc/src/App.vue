@@ -1,25 +1,23 @@
 <template>
-  <p>Try clicking the button more than once to see new animals picked randomly.</p>
-  <button @click="fetchData">Fetch Data</button>
-  <div v-if="randomMammal">
-    <h2>{{ randomMammal.name }}</h2>
-    <p>Max weight: {{ randomMammal.maxWeight }} kg</p>
-  </div>
+  <h1>Example</h1>
+  <p>Click the button to fetch data with an HTTP request.</p>
+  <p>Each click generates an object with a random user from <a href="https://random-data-api.com/" target="_blank">https://random-data-api.com/</a>.</p>
+  <p>The robot avatars are lovingly delivered by <a href="http://Robohash.org" target="_blank">RoboHash</a>.</p>
+  <button @click="fetchData">Fetch data</button>
+  <pre v-if="data">{{ data }}</pre>
 </template>
 
 <script>
 export default {
   data() {
     return {
-      randomMammal: null
+      data: null,
     };
   },
   methods: {
     async fetchData() {
-      const response = await fetch("bigLandMammals.json");
-      const data = await response.json();
-      const randIndex = Math.floor(Math.random() * data.results.length);
-      this.randomMammal = data.results[randIndex];
+      const response = await fetch("https://fakerapi.it/api/v2/persons?_quantity=3");
+      this.data = await response.json();
     }
   }
 };
