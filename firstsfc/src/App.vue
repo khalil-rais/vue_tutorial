@@ -15,7 +15,7 @@ export default {
   methods: {
     async fetchData() {
       const response = await fetch("file.txt");
-      this.data = response;
+      this.data = await response.text();
     }
   }
 };
