@@ -1,12 +1,16 @@
 <template>
-  <slot v-bind:lclData="data"></slot>
+  <slot
+      v-for="x in foods"
+      :key="x"
+      :foodName="x"
+  ></slot>
 </template>
 
 <script>
 export default {
   data() {
     return {
-      data: 'This is local data'
+      foods: ['Apple','Pizza','Rice','Fish','Cake']
     }
   }
 }

@@ -1,8 +1,8 @@
 <template>
-  <h1>Local Component</h1>
-  <p>App.vue controls how local data from the scoped slot is rendered.</p>
-  <slot-comp v-slot="dataFromSlot">
-    <h2>{{ dataFromSlot.lclData }}</h2>
+  <h1>Scoped Slots</h1>
+  <p>App.vue controls how the array from the scoped slot is rendered.</p>
+  <slot-comp v-slot="food">
+    <h2>{{ food.foodName }}</h2>
   </slot-comp>
 </template>
 
@@ -15,5 +15,6 @@
 h2 {
   background-color: lightgreen;
   padding: 10px;
+  margin: 10px;
 }
 </style>
