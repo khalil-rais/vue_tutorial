@@ -1,23 +1,10 @@
 <template>
-  <h1>Dynamic Components</h1>
-  <p>With &lt;KeepAlive :max="2"&gt; only the last two visited components will remember the user input.</p>
-  <label><input type="radio" name="rbgComp" v-model="compName" :value="'comp-one'"> One</label>
-  <label><input type="radio" name="rbgComp" v-model="compName" :value="'comp-two'"> Two</label>
-  <label><input type="radio" name="rbgComp" v-model="compName" :value="'comp-three'"> Three</label>
-  <KeepAlive :max="2">
-    <component :is="compName"></component>
-  </KeepAlive>
+  <h1>Teleport</h1>
+  <p>With &lt;teleport to="body"&gt; we move the red &lt;div&gt; from inside the component to the body tag.</p>
+  <comp-one></comp-one>
 </template>
 
-<script>
-export default {
-  data () {
-    return {
-      compName: 'comp-one'
-    }
-  }
-}
-</script>
+<script></script>
 
 <style>
 #app {
@@ -28,15 +15,9 @@ export default {
   border: solid black 2px;
   padding: 10px;
   margin-top: 10px;
+  background-color: rgb(186, 228, 255);
 }
 h2 {
   text-decoration: underline;
-}
-label {
-  display: inline-block;
-  padding: 5px;
-}
-label:hover {
-  cursor: pointer;
 }
 </style>
