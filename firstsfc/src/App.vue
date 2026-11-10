@@ -1,23 +1,22 @@
 <template>
-  <h1>Teleport</h1>
-  <p>With &lt;teleport to="body"&gt; we move the red &lt;div&gt; from inside the component to the body tag.</p>
-  <comp-one></comp-one>
+  <div>
+    <button @click="fetchData">Fetch Data</button>
+    <p v-if="data">{{ data }}</p>
+  </div>
 </template>
 
-<script></script>
-
-<style>
-#app {
-  width: 350px;
-  margin: 10px;
-}
-#app > div {
-  border: solid black 2px;
-  padding: 10px;
-  margin-top: 10px;
-  background-color: rgb(186, 228, 255);
-}
-h2 {
-  text-decoration: underline;
-}
-</style>
+<script>
+export default {
+  data() {
+    return {
+      data: null,
+    };
+  },
+  methods: {
+    fetchData() {
+      const response = fetch("file.txt");
+      this.data = response;
+    }
+  }
+};
+</script>
