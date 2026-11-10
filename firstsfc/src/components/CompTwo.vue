@@ -1,5 +1,8 @@
 <template>
-  <p>This p-tag belongs to 'CompTwo.vue'</p>
+  <div class="compTwoDiv">
+    <p>CompTwo.vue</p>
+    <comp-one />
+  </div>
 </template>
 
 <script></script>
