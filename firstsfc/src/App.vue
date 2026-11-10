@@ -1,8 +1,11 @@
 <template>
   <h1>Dynamic Components</h1>
   <p>App.vue switches between which component to show.</p>
+  <p>With the &lt;KeepAlive&gt; tag the components now remember the user inputs.</p>
   <button @click="toggleValue = !toggleValue">Switch component</button>
-  <component :is="activeComp"></component>
+  <KeepAlive>
+    <component :is="activeComp"></component>
+  </KeepAlive>
 </template>
 
 <script>
