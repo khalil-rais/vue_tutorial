@@ -1,19 +1,12 @@
 <template>
-  <h3>Local Component</h3>
-  <p>The CompOne.vue component is a local component and can only be used inside App.vue.</p>
-  <comp-one />
-  <comp-two />
+  <div>
+    <h3>Slots in Vue</h3>
+    <p>We send 'Hello World!' as content to the slot tag inside the SlotComp.vue component from App.vue.</p>
+    <slot-comp>Hello World!</slot-comp>
+  </div>
 </template>
 
-<script>
-import CompOne from './components/CompOne.vue';
-
-export default {
-  components: {
-    'comp-one': CompOne
-  }
-}
-</script>
+<script></script>
 
 <style>
 p {
@@ -24,11 +17,5 @@ p {
   margin: 10px;
   padding: 10px;
   display: inline-block;
-}
-.compOneDiv {
-  background-color: lightgreen;
-}
-.compTwoDiv {
-  background-color: lightcoral;
 }
 </style>
