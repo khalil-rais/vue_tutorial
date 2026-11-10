@@ -4,11 +4,13 @@
   <h1>Named Scoped Slots</h1>
   <p>Named scoped slots "leftSlot" and "rightSlot" send different data to App.vue from the SlotComp.vue component.</p>
   <hr>
-  <slot-comp #leftSlot="leftProps">
-    <div>{{ leftProps.text }}</div>
-  </slot-comp>
-  <slot-comp #rightSlot="rightProps">
-    <div>{{ rightProps.text }}</div>
+  <slot-comp>
+    <template #leftSlot="leftProps">
+      <div>{{ leftProps.text }}</div>
+    </template>
+    <template #rightSlot="rightProps">
+      <div>{{ rightProps.text }}</div>
+    </template>
   </slot-comp>
 </template>
 
