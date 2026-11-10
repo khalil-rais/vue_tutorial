@@ -4,7 +4,7 @@
 
 <script></script>
 
-<style>
+<style scoped>
   p {
     background-color: pink;
     width: 150px;
