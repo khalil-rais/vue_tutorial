@@ -1,7 +1,7 @@
 <template>
   <div>
     <button @click="fetchData">Fetch Data</button>
-    <p v-if="data">{{ data }}</p>
+    <pre v-if="data">{{ data }}</pre>
   </div>
 </template>
 
@@ -13,8 +13,8 @@ export default {
     };
   },
   methods: {
-    fetchData() {
-      const response = fetch("file.txt");
+    async fetchData() {
+      const response = await fetch("file.txt");
       this.data = response;
     }
   }
