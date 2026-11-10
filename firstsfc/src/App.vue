@@ -1,26 +1,36 @@
 <template>
   <h1>Dynamic Components</h1>
-  <p>App.vue switches between which component to show.</p>
-  <p>With &lt;KeepAlive include="CompOne"&gt; only the "CompOne" component will remember the user input.</p>
-  <button @click="toggleValue = !toggleValue">Switch component</button>
-  <KeepAlive exclude="CompOne">
+  <p>With &lt;KeepAlive include="CompOne,CompThree"&gt; only the "CompOne" and "CompThree" components will remember the user input.</p>
+  <button @click="compNbr++">Next component</button>
+  <KeepAlive include="CompOne,CompThree">
     <component :is="activeComp"></component>
   </KeepAlive>
 </template>
 
 <script>
 export default {
-  data() {
+  data () {
     return {
-      toggleValue: true
+      compNbr: 1
+    }
+  },
+  watch: {
+    compNbr(val) {
+      if(val>3) {
+        this.compNbr = 1;
+      }
     }
   },
   computed: {
     activeComp() {
-      if (this.toggleValue) {
+      if(this.compNbr === 1) {
         return 'comp-one'
-      } else {
+      }
+      else if(this.compNbr === 2) {
         return 'comp-two'
+      }
+      else {
+        return 'comp-three'
       }
     }
   }
@@ -32,13 +42,11 @@ export default {
   width: 350px;
   margin: 10px;
 }
-
 #app > div {
   border: solid black 2px;
   padding: 10px;
   margin-top: 10px;
 }
-
 h2 {
   text-decoration: underline;
 }
