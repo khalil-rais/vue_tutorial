@@ -3,7 +3,7 @@
   <p>App.vue switches between which component to show.</p>
   <p>With &lt;KeepAlive include="CompOne"&gt; only the "CompOne" component will remember the user input.</p>
   <button @click="toggleValue = !toggleValue">Switch component</button>
-  <KeepAlive include="CompOne">
+  <KeepAlive exclude="CompOne">
     <component :is="activeComp"></component>
   </KeepAlive>
 </template>
