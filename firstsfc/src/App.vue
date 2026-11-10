@@ -1,14 +1,19 @@
 <template>
-  <div>
-    <h3>Global Components</h3>
-    <p>App.vue</p>
-    <p>The CompOne.vue component is used inside both App.vue and CompTwo.vue.</p>
-    <comp-one /> <br>
-    <comp-two />
-  </div>
+  <h3>Local Component</h3>
+  <p>The CompOne.vue component is a local component and can only be used inside App.vue.</p>
+  <comp-one />
+  <comp-two />
 </template>
 
-<script></script>
+<script>
+import CompOne from './components/CompOne.vue';
+
+export default {
+  components: {
+    'comp-one': CompOne
+  }
+}
+</script>
 
 <style>
 p {
