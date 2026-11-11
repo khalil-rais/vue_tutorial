@@ -1,33 +1,33 @@
 <template>
-  <h1>Example</h1>
-  <p>Click the button to reveal the 3rd list element stored as an array element in the $refs object.</p>
-  <button @click="getValue">Get the 3rd list element</button><br>
-  <ul>
-    <li v-for="x in liTexts" ref="liEl">{{ x }}</li>
-  </ul>
-  <pre>{{ thirdEl }}</pre>
+  <h1>The 'beforeCreate' Lifecycle Hook</h1>
+  <p>We can see the console.log() message from 'beforeCreate' lifecycle hook, but there is no effect from the text change we try to do to the Vue data property, because the Vue data property is not created yet.</p>
+  <button @click="this.activeComp = !this.activeComp">Add/Remove Component</button>
+  <div>
+    <comp-one v-if="activeComp"></comp-one>
+  </div>
 </template>
 
 <script>
 export default {
   data() {
     return {
-      thirdEl: ' ',
-      liTexts: ['Apple','Banana','Kiwi','Tomato','Lichi']
-    }
-  },
-  methods: {
-    getValue() {
-      this.thirdEl = this.$refs.liEl[2].innerHTML;
-      console.log("this.$refs.liEl = ",this.$refs.liEl);
+      activeComp: false
     }
   }
-};
+}
 </script>
 
 <style>
-pre {
+#app > div {
+  border: dashed black 1px;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 10px;
   background-color: lightgreen;
+}
+
+#pResult {
+  background-color: lightcoral;
   display: inline-block;
 }
 </style>
