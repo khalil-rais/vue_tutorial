@@ -14,6 +14,7 @@
 </template>
 
 <script>
+import axios from 'axios'
 export default {
   data() {
     return {
@@ -22,9 +23,8 @@ export default {
   },
   methods: {
     async fetchData() {
-      const response = await fetch("https://fakerapi.it/api/v2/persons?_quantity=1");
-      this.data = await response.json();
-      this.data = this.data.data[0];
+      this.data = await axios.get("https://random-data-api.com/api/v2/users");
+      console.log(this.data);
     },
   }
 };
