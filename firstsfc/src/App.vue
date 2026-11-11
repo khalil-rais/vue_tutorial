@@ -1,6 +1,5 @@
 <template>
-  <h1>The 'beforeUnmount' Lifecycle Hook</h1>
-  <p>As we can see in the alert box, the text inside the p-tag is still accessible in the 'beforeUnmount' hook, right before the 'unmount' hook.</p>
+  <h1>Lifecycle Hooks</h1>
   <button @click="this.activeComp = !this.activeComp">{{ btnText }}</button>
   <div>
     <comp-one v-if="activeComp"></comp-one>
