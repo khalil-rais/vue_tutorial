@@ -1,38 +1,39 @@
 <template>
-  <h1>The 'updated' Lifecycle Hook</h1>
-  <p>Whenever there is a change in our page, the application is updated and the updated() function is called.</p>
-  <p>The first change that causes the updated hook to be called is when we remove the component by clicking the button. When this happens, the update() function adds text to the last paragraph, which in turn updates the page again and again.</p>
-  <button @click="this.activeComp = !this.activeComp">Add/Remove Component</button>
+  <h1>The 'beforeUnmount' Lifecycle Hook</h1>
+  <p>As we can see in the alert box, the text inside the p-tag is still accessible in the 'beforeUnmount' hook, right before the 'unmount' hook.</p>
+  <button @click="this.activeComp = !this.activeComp">{{ btnText }}</button>
   <div>
     <comp-one v-if="activeComp"></comp-one>
   </div>
-  <div>{{ text }}</div>
 </template>
 
 <script>
 export default {
   data() {
     return {
-      activeComp: true,
-      text: "Hello, "
+      activeComp: true
     }
   },
-  updated() {
-    this.text += "hi, ";
+  computed: {
+    btnText() {
+      if(this.activeComp) {
+        return 'Remove component'
+      }
+      else {
+        return 'Add component'
+      }
+    }
   }
 }
 </script>
 
-<style>
-#app {
-  max-width: 450px;
-}
-#app > div {
+<style scoped>
+div {
   border: dashed black 1px;
   border-radius: 10px;
-  padding: 10px;
-  margin-top: 10px;
-  width: 80%;
+  padding: 20px;
+  margin: 10px;
+  width: 400px;
   background-color: lightgreen;
 }
 </style>
