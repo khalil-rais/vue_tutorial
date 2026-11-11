@@ -1,24 +1,30 @@
 <template>
-  <h2>Component One</h2>
-  <p>This is a component.</p>
-  <button @click="counter++">Add One</button>
-  <p>{{ counter }}</p>
+  <h2>Component</h2>
+  <p>Below is a log with every time the 'mounted' or 'activated' hooks run.</p>
+  <ol ref="olEl"></ol>
+  <p>You can also see when these hooks run in the console.</p>
 </template>
 
 <script>
 export default {
-  data() {
-    return {
-      counter: 0
-    }
+  mounted() {
+    console.log("mounted");
+    const liEl = document.createElement("li");
+    liEl.innerHTML = "mounted";
+    this.$refs.olEl.appendChild(liEl);
   },
-  renderTracked(evt) {
-    console.log("renderTracked: ", evt);
-    alert("renderTracked");
-  },
-  renderTriggered(evt) {
-    console.log("renderTriggered: ", evt)
-    alert("renderTriggered");
+  activated() {
+    console.log("activated");
+    const liEl = document.createElement("li");
+    liEl.innerHTML = "activated";
+    this.$refs.olEl.appendChild(liEl);
   }
 }
 </script>
+
+<style>
+li {
+  background-color: lightcoral;
+  width: 5em;
+}
+</style>
