@@ -1,12 +1,11 @@
 <template>
-  <h1>The 'beforeUpdate' Lifecycle Hook</h1>
-  <p>Whenever there is a change in our page, the application is 'updated' and the 'beforeUpdate' hook happens just before that.</p>
-  <p>It is safe to modify our page in the 'beforeUpdate' hook like we do here, but if we modify our page in the 'updated' hook, we will generate an infinite loop.</p>
+  <h1>The 'updated' Lifecycle Hook</h1>
+  <p>Whenever there is a change in our page, the application is updated and the updated() function is called. In this example we use console.log() in the updated() function that runs when our application is updated.</p>
+  <p><strong>Open your browser console to see the result.</strong></p>
   <button @click="this.activeComp = !this.activeComp">Add/Remove Component</button>
   <div>
     <comp-one v-if="activeComp"></comp-one>
   </div>
-  <ol ref="divLog"></ol>
 </template>
 
 <script>
@@ -16,18 +15,22 @@ export default {
       activeComp: true
     }
   },
-  beforeUpdate() {
-    this.$refs.divLog.innerHTML += "<li>beforeUpdate: This happened just before the 'updated' hook.</li>";
+  updated() {
+    console.log("The component is updated!");
   }
 }
 </script>
 
 <style>
+#app {
+  max-width: 450px;
+}
 #app > div {
   border: dashed black 1px;
   border-radius: 10px;
   padding: 10px;
   margin-top: 10px;
+  width: 80%;
   background-color: lightgreen;
 }
 </style>
