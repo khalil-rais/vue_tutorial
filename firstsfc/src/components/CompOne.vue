@@ -1,29 +1,29 @@
 <template>
-  <h2>Component</h2>
-  <p>Right after this component is added to the DOM, the mounted() function is called and we can add code to that mounted() function. In this example, an alert popup box appears after this component is mounted.</p>
-  <p><strong>Note:</strong> The reason that the alert is visible before the component is visible is because the alert is called before the browser gets to render the component to the screen.</p>
+  <h2>Form Component</h2>
+  <p>When this component is added to the DOM tree, the mounted() function is called, and we put the cursor inside the
+    input element.</p>
+  <form @submit.prevent>
+    <label>
+      <p>
+        Name: <br>
+        <input type="text" ref="inpName">
+      </p>
+    </label>
+    <label>
+      <p>
+        Age: <br>
+        <input type="number">
+      </p>
+    </label>
+    <button>Submit</button>
+  </form>
+  <p>(This form does not work, it is only here to show the mounted lifecycle hook.)</p>
 </template>
 
 <script>
 export default {
-  data() {
-    return {
-      text: '...'
-    }
-  },
-  beforeCreate() {
-    this.text = 'initial text';
-    console.log("beforeCreate: The component is not created yet.");
-  },
-  created() {
-    this.text = 'created text';
-    console.log("created: The component just got created.");
-  },
-  beforeMount() {
-    console.log("beforeMount: This is just before the component is mounted.");
-  },
   mounted() {
-    alert("The component is mounted!");
+    this.$refs.inpName.focus();
   }
 }
 </script>

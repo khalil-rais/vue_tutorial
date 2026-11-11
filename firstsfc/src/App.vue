@@ -1,5 +1,5 @@
 <template>
-  <h1>The 'mounted' Lifecycle Hook</h1>
+  <h1>Lifecycle Hooks</h1>
   <button @click="this.activeComp = !this.activeComp">Create component</button>
   <div>
     <comp-one v-if="activeComp"></comp-one>
