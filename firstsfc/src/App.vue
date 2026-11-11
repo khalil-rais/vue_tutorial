@@ -1,7 +1,6 @@
 <template>
-  <h1>The 'activated' Lifecycle Hook</h1>
-  <p>In this example for the 'activated' hook we check if the component is cached properly with &lt;KeepAlive&gt;.</p>
-  <p>If the component is cached properly with &lt;KeepAlive&gt; we expect the 'mounted' hook to run once the first time the component is included (must be added to the DOM the first time), and we expect the 'activated' hook to run every time the component is included (also the first time).</p>
+  <h1>The 'activated' and 'deactivated' Lifecycle Hooks</h1>
+  <p>In this example for the 'activated' and 'deactivated' hooks we also see when and if the 'mounted' and 'unmounted' hooks are run.</p>
   <button @click="this.activeComp = !this.activeComp">Include component</button>
   <div>
     <KeepAlive>

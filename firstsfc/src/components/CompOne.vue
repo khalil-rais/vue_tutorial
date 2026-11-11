@@ -1,6 +1,6 @@
 <template>
   <h2>Component</h2>
-  <p>Below is a log with every time the 'mounted' or 'activated' hooks run.</p>
+  <p>Below is a log with every time the 'activated', 'deactivated', 'mounted' or 'unmounted' hooks run.</p>
   <ol ref="olEl"></ol>
   <p>You can also see when these hooks run in the console.</p>
 </template>
@@ -8,16 +8,24 @@
 <script>
 export default {
   mounted() {
-    console.log("mounted");
-    const liEl = document.createElement("li");
-    liEl.innerHTML = "mounted";
-    this.$refs.olEl.appendChild(liEl);
+    this.logHook("mounted");
+  },
+  unmounted() {
+    this.logHook("unmounted");
   },
   activated() {
-    console.log("activated");
-    const liEl = document.createElement("li");
-    liEl.innerHTML = "activated";
-    this.$refs.olEl.appendChild(liEl);
+    this.logHook("activated");
+  },
+  deactivated() {
+    this.logHook("deactivated");
+  },
+  methods: {
+    logHook(hookName) {
+      console.log(hookName);
+      const liEl = document.createElement("li");
+      liEl.innerHTML = hookName;
+      this.$refs.olEl.appendChild(liEl);
+    }
   }
 }
 </script>
