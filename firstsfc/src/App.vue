@@ -1,6 +1,6 @@
 <template>
-  <h1>The 'beforeCreate' Lifecycle Hook</h1>
-  <p>We can see the console.log() message from 'beforeCreate' lifecycle hook, but there is no effect from the text change we try to do to the Vue data property, because the Vue data property is not created yet.</p>
+  <h1>The 'created' Lifecycle Hook</h1>
+  <p>We can see the console.log() message from 'created' lifecycle hook, and the text change we try to do to the Vue data property works, because the Vue data property is already created at this stage.</p>
   <button @click="this.activeComp = !this.activeComp">Add/Remove Component</button>
   <div>
     <comp-one v-if="activeComp"></comp-one>
@@ -25,7 +25,6 @@ export default {
   margin-top: 10px;
   background-color: lightgreen;
 }
-
 #pResult {
   background-color: lightcoral;
   display: inline-block;

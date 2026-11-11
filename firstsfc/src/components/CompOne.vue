@@ -14,6 +14,10 @@ export default {
   beforeCreate() {
     this.text = 'initial text';
     console.log("beforeCreate: The component is not created yet.");
+  },
+  created() {
+    this.text = 'created text';
+    console.log("created: The component just got created.");
   }
 }
 </script>
