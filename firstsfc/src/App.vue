@@ -1,70 +1,43 @@
 <template>
-  <h1>Transition with Dynamic Components</h1>
-  <p>The Transition component wraps around the dynamic component so that the switching can be animated.</p>
-  <button @click="toggleValue = !toggleValue">Switch component</button>
-  <Transition mode="out-in">
-    <component :is="activeComp"></component>
-  </Transition>
+  <h3>The &lt;TransitionGroup&gt; Component</h3>
+  <p>New products are given animations using the &lt;TransitionGroup&gt; component.</p>
+  <input type="text" v-model="inpName">
+  <button @click="addEl">Add</button>
+  <TransitionGroup tag="ol">
+    <li v-for="x in products" :key="x">
+      {{ x }}
+    </li>
+  </TransitionGroup>
 </template>
 
 <script>
 export default {
   data() {
     return {
-      toggleValue: true
+      products: ['Apple','Pizza','Rice'],
+      inpName: ''
     }
   },
-  computed: {
-    activeComp() {
-      if (this.toggleValue) {
-        return 'comp-one'
-      } else {
-        return 'comp-two'
-      }
+  methods: {
+    addEl() {
+      const el = this.inpName;
+      this.products.push(el);
+      this.inpName = null;
     }
   }
 }
 </script>
 
 <style>
+  .v-enter-from {
+    opacity: 0;
+    rotate: 180deg;
+  }
+  .v-enter-to {
+    opacity: 1;
+    rotate: 0deg;
+  }
   .v-enter-active {
-    animation: slideIn 0.5s;
-  }
-
-  @keyframes slideIn {
-    from {
-      translate: -200px 0;
-      opacity: 0;
-    }
-    to {
-      translate: 0 0;
-      opacity: 1;
-    }
-  }
-
-  .v-leave-active {
-    animation: slideOut 0.5s;
-  }
-
-  @keyframes slideOut {
-    from {
-      translate: 0 0;
-      opacity: 1;
-    }
-    to {
-      translate: 200px 0;
-      opacity: 0;
-    }
-  }
-
-  #app {
-    width: 350px;
-    margin: 10px;
-  }
-
-  #app > div {
-    border: solid black 2px;
-    padding: 10px;
-    margin-top: 10px;
+    transition: all 0.7s;
   }
 </style>
