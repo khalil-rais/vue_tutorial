@@ -1,8 +1,8 @@
 <template>
-  <h1>Input Type File</h1>
+  <h1>Input Type Range</h1>
   <form @submit.prevent="registerAnswer">
-    <label>Choose a file:
-      <input @change="updateVal" type="file">
+    <label>How tall are you?<br>
+      <input v-model="heightInp" type="range" min="50" max="235"> {{ heightInp }} cm
     </label>
     <button type="submit">Submit</button>
   </form>
@@ -16,18 +16,15 @@
 export default {
   data() {
     return {
-      fileInp: null,
+      heightInp: null,
       inpValSubmitted: 'Not submitted yet'
     }
   },
   methods: {
     registerAnswer() {
-      if(this.fileInp) {
-        this.inpValSubmitted = this.fileInp;
+      if(this.heightInp) {
+        this.inpValSubmitted = this.heightInp + ' cm';
       }
-    },
-    updateVal(e) {
-      this.fileInp = e.target.value;
     }
   }
 }
