@@ -1,14 +1,44 @@
 <template>
-  <h1>The 'appear' Prop</h1>
-  <p>The 'appear' prop starts the animation when the p tag below is rendered for the first time as the page opens. Without the 'appear' prop, this example would have had no animation.</p>
-  <Transition appear>
-    <p id="p1">Hello World!</p>
+  <h1>Transition Between Elements</h1>
+  <p>Click the button to get a new image.</p>
+  <p>The new image is added before the previous is removed. We will fix this in the next example with mode="out-in".</p>
+  <button @click="newImg">Next image</button><br>
+  <Transition>
+    <img src="/img_pizza.svg" v-if="imgActive === 'pizza'">
+    <img src="/img_apple.svg" v-else-if="imgActive === 'apple'">
+    <img src="/img_cake.svg" v-else-if="imgActive === 'cake'">
+    <img src="/img_fish.svg" v-else-if="imgActive === 'fish'">
+    <img src="/img_rice.svg" v-else-if="imgActive === 'rice'">
   </Transition>
 </template>
+
+<script>
+export default {
+  data() {
+    return {
+      imgActive: 'pizza',
+      imgs: ['pizza', 'apple', 'cake', 'fish', 'rice'],
+      indexNbr: 0
+    }
+  },
+  methods: {
+    newImg() {
+      this.indexNbr++;
+      if(this.indexNbr >= this.imgs.length) {
+        this.indexNbr = 0;
+      }
+      this.imgActive = this.imgs[this.indexNbr];
+    }
+  }
+}
+</script>
 
 <style>
   .v-enter-active {
     animation: swirlAdded 1s;
+  }
+  .v-leave-active {
+    animation: swirlAdded 1s reverse;
   }
   @keyframes swirlAdded {
     from {
@@ -22,10 +52,11 @@
       scale: 1;
     }
   }
-  #p1 {
-    display: inline-block;
-    padding: 10px;
-    border: dashed black 1px;
-    background-color: lightgreen;
+  img {
+    width: 100px;
+    margin: 20px;
+  }
+  img:hover {
+    cursor: pointer;
   }
 </style>
