@@ -1,8 +1,9 @@
 <template>
-  <h1>Input Type Color</h1>
+  <h1>Textarea</h1>
   <form @submit.prevent="registerAnswer">
-    <label>Choose a color:
-      <input v-model="colorInp" type="color">
+    <label>
+      <p>What do you think about our product?</p>
+      <textarea v-model="txtInp" placeholder="Write something.." rows="4" cols="35"></textarea>
     </label>
     <button type="submit">Submit</button>
   </form>
@@ -16,14 +17,14 @@
 export default {
   data() {
     return {
-      colorInp: null,
+      txtInp: null,
       inpValSubmitted: 'Not submitted yet'
     }
   },
   methods: {
     registerAnswer() {
-      if(this.colorInp) {
-        this.inpValSubmitted = this.colorInp;
+      if(this.txtInp) {
+        this.inpValSubmitted = this.txtInp;
       }
     }
   }
@@ -37,9 +38,10 @@ export default {
     padding: 0 20px 20px 20px;
     margin-top: 20px;
     display: inline-block;
+    max-width: 250px;
   }
   button {
-    margin: 10px;
+    margin: 10px 0;
     display: block;
   }
   #pAnswer {
