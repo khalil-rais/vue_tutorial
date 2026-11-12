@@ -1,6 +1,6 @@
 <template>
   <h3>The &lt;TransitionGroup&gt; Component</h3>
-  <p>New products are given animations using the &lt;TransitionGroup&gt; component.</p>
+  <p>When an item is removed inside the &lt;TransitionGroup&gt; component, other items are animated as they fall into their new positions.</p>
   <button @click="addDie">Roll</button>
   <button @click="removeDie">Remove random</button><br>
   <TransitionGroup>
@@ -49,9 +49,11 @@ export default {
     rotate: 0deg;
   }
   .v-enter-active,
-  .v-leave-active {
+  .v-leave-active,
+  .v-move {
     transition: all 0.7s;
   }
+  .v-leave-active { position: absolute; }
   .v-leave-from { opacity: 1; }
   .v-leave-to { opacity: 0; }
   .diceDiv {
