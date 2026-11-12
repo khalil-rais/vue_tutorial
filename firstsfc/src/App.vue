@@ -1,23 +1,23 @@
 <template>
-  <h1>Radio Buttons in Vue</h1>
+  <h1>Checkbox Inputs in Vue</h1>
   <form @submit.prevent="registerAnswer">
-    <p>What is your favorite animal?</p>
+    <p>What kinds of food do you like?</p>
     <label>
-      <input type="radio" name="favAnimal" v-model="inpVal" value="Cat"> Cat
+      <input type="checkbox" v-model="likeFoods" value="Pizza"> Pizza
     </label>
     <label>
-      <input type="radio" name="favAnimal" v-model="inpVal" value="Dog"> Dog
+      <input type="checkbox" v-model="likeFoods" value="Rice"> Rice
     </label>
     <label>
-      <input type="radio" name="favAnimal" v-model="inpVal" value="Turtle"> Turtle
+      <input type="checkbox" v-model="likeFoods" value="Fish"> Fish
     </label>
     <label>
-      <input type="radio" name="favAnimal" v-model="inpVal" value="Moose"> Moose
+      <input type="checkbox" v-model="likeFoods" value="Salad"> Salad
     </label>
     <button type="submit">Submit</button>
   </form>
   <div>
-    <h3>Submitted choice:</h3>
+    <h3>Submitted answer:</h3>
     <p id="pAnswer">{{ inpValSubmitted }}</p>
   </div>
 </template>
@@ -26,15 +26,13 @@
 export default {
   data() {
     return {
-      inpVal: '',
+      likeFoods: [],
       inpValSubmitted: 'Not submitted yet'
     }
   },
   methods: {
     registerAnswer() {
-      if(this.inpVal) {
-        this.inpValSubmitted = this.inpVal;
-      }
+      this.inpValSubmitted = this.likeFoods;
     }
   }
 }
