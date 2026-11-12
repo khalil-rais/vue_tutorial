@@ -1,33 +1,14 @@
 <template>
-  <h1>The 'enter-cancelled' Event</h1>
-  <p>Click the toggle button again before the enter animation is finished to trigger the 'enter-cancelled' event.</p>
-  <button @click="pVisible=!pVisible">Toggle</button><br>
-  <Transition @enter-cancelled="onEnterCancelled">
-    <p v-if="pVisible" id="p1">Hello World!</p>
+  <h1>The 'appear' Prop</h1>
+  <p>The 'appear' prop starts the animation when the p tag below is rendered for the first time as the page opens. Without the 'appear' prop, this example would have had no animation.</p>
+  <Transition appear>
+    <p id="p1">Hello World!</p>
   </Transition>
-  <br>
-  <div v-if="divVisible">You interrupted the "enter-active" transition.</div>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      pVisible: false,
-      divVisible: false
-    }
-  },
-  methods: {
-    onEnterCancelled() {
-      this.divVisible = true;
-    }
-  }
-}
-</script>
-
-<style scoped>
+<style>
   .v-enter-active {
-    animation: swirlAdded 2s;
+    animation: swirlAdded 1s;
   }
   @keyframes swirlAdded {
     from {
@@ -37,19 +18,14 @@ export default {
     }
     to {
       opacity: 1;
-      rotate: 720deg;
+      rotate: 360deg;
       scale: 1;
     }
   }
-  #p1, div {
+  #p1 {
     display: inline-block;
     padding: 10px;
     border: dashed black 1px;
-  }
-  #p1 {
     background-color: lightgreen;
-  }
-  div {
-    background-color: lightcoral;
   }
 </style>
