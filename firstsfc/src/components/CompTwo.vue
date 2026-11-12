@@ -1,29 +1,14 @@
 <template>
   <div>
-    <h2>Component Two</h2>
-    <input type="text" v-model="msg" placeholder="Write something...">
-    <p>Your message:</p>
-    <p><strong>{{ this.msg }}</strong></p>
+    <h2>Two!</h2>
+    <p>This is component two.</p>
   </div>
 </template>
 
-<script>
-export default {
-  name: 'CompTwo',
-  data () {
-    return {
-      msg: ''
-    }
-  }
-}
-</script>
+<script></script>
 
 <style scoped>
-div {
-  background-color: lightpink;
-}
-strong {
-  background-color: yellow;
-  padding: 5px;
-}
+  div {
+    background-color: lightpink;
+  }
 </style>

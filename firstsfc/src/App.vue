@@ -1,14 +1,9 @@
 <template>
-  <h1>mode="out-in"</h1>
-  <p>Click the button to get a new image.</p>
-  <p>With mode="out-in", the next image is not added until the current image is removed. Another difference from the previous example, is that here we use computed prop instead of a method.</p>
-  <button @click="indexNbr++">Next image</button><br>
+  <h1>Transition with Dynamic Components</h1>
+  <p>The Transition component wraps around the dynamic component so that the switching can be animated.</p>
+  <button @click="toggleValue = !toggleValue">Switch component</button>
   <Transition mode="out-in">
-    <img src="/img_pizza.svg" v-if="imgActive === 'pizza'">
-    <img src="/img_apple.svg" v-else-if="imgActive === 'apple'">
-    <img src="/img_cake.svg" v-else-if="imgActive === 'cake'">
-    <img src="/img_fish.svg" v-else-if="imgActive === 'fish'">
-    <img src="/img_rice.svg" v-else-if="imgActive === 'rice'">
+    <component :is="activeComp"></component>
   </Transition>
 </template>
 
@@ -16,16 +11,16 @@
 export default {
   data() {
     return {
-      imgs: ['pizza', 'apple', 'cake', 'fish', 'rice'],
-      indexNbr: 0
+      toggleValue: true
     }
   },
   computed: {
-    imgActive() {
-      if(this.indexNbr >= this.imgs.length) {
-        this.indexNbr = 0;
+    activeComp() {
+      if (this.toggleValue) {
+        return 'comp-one'
+      } else {
+        return 'comp-two'
       }
-      return this.imgs[this.indexNbr];
     }
   }
 }
@@ -33,28 +28,43 @@ export default {
 
 <style>
   .v-enter-active {
-    animation: swirlAdded 0.7s;
+    animation: slideIn 0.5s;
   }
-  .v-leave-active {
-    animation: swirlAdded 0.7s reverse;
-  }
-  @keyframes swirlAdded {
+
+  @keyframes slideIn {
     from {
+      translate: -200px 0;
       opacity: 0;
-      rotate: 0;
-      scale: 0.1;
     }
     to {
+      translate: 0 0;
       opacity: 1;
-      rotate: 360deg;
-      scale: 1;
     }
   }
-  img {
-    width: 100px;
-    margin: 20px;
+
+  .v-leave-active {
+    animation: slideOut 0.5s;
   }
-  img:hover {
-    cursor: pointer;
+
+  @keyframes slideOut {
+    from {
+      translate: 0 0;
+      opacity: 1;
+    }
+    to {
+      translate: 200px 0;
+      opacity: 0;
+    }
+  }
+
+  #app {
+    width: 350px;
+    margin: 10px;
+  }
+
+  #app > div {
+    border: solid black 2px;
+    padding: 10px;
+    margin-top: 10px;
   }
 </style>
