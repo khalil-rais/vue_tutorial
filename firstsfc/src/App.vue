@@ -1,21 +1,11 @@
 <template>
   <p>Choose what part of this page you want to see:</p>
-  <button @click="activeComp = 'animal-collection'">Animals</button>
-  <button @click="activeComp = 'food-items'">Food</button><br>
+  <button @click="$router.push('/animals')">Animals</button>
+  <button @click="$router.push('/food')">Food</button><br>
   <div>
-    <component :is="activeComp"></component>
+    <router-view></router-view>
   </div>
 </template>
-
-<script>
-export default {
-  data() {
-    return {
-      activeComp: ''
-    }
-  }
-}
-</script>
 
 <style scoped>
 button {
