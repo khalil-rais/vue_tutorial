@@ -1,51 +1,31 @@
 <template>
-  <h1>Textarea</h1>
-  <form @submit.prevent="registerAnswer">
-    <label>
-      <p>What do you think about our product?</p>
-      <textarea v-model="txtInp" placeholder="Write something.." rows="4" cols="35"></textarea>
-    </label>
-    <button type="submit">Submit</button>
-  </form>
-  <div>
-    <h3>Submitted answer:</h3>
-    <p id="pAnswer">{{ inpValSubmitted }}</p>
-  </div>
+  <h1>Basic CSS Transition</h1>
+  <button @click="this.doesRotate = true">Rotate</button>
+  <div :class="{ rotate: doesRotate }"></div>
 </template>
 
 <script>
 export default {
   data() {
     return {
-      txtInp: null,
-      inpValSubmitted: 'Not submitted yet'
-    }
-  },
-  methods: {
-    registerAnswer() {
-      if(this.txtInp) {
-        this.inpValSubmitted = this.txtInp;
-      }
+      doesRotate: false
     }
   }
 }
 </script>
 
 <style scoped>
+  .rotate {
+    rotate: 160deg;
+    transition: rotate 1s;
+  }
   div {
-    border: dashed black 1px;
-    border-radius: 10px;
-    padding: 0 20px 20px 20px;
-    margin-top: 20px;
-    display: inline-block;
-    max-width: 250px;
+    border: solid black 2px;
+    background-color: lightcoral;
+    width: 60px;
+    height: 60px;
   }
-  button {
-    margin: 10px 0;
-    display: block;
-  }
-  #pAnswer {
-    background-color: lightgreen;
-    padding: 5px;
+  h1, button, div {
+    margin: 10px;
   }
 </style>
