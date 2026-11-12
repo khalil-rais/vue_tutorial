@@ -1,16 +1,16 @@
 <template>
-  <h1>Drop-down List in Vue</h1>
+  <h1>Select Multiple in Vue</h1>
+  <p>Depending on your operating system, use the 'ctrl' or the 'command' key to select multiple options.</p>
   <form @submit.prevent="registerAnswer">
-    <label for="cars">Choose a car:</label>
-    <select  v-model="carSelected" id="cars">
-      <option disabled value="">Please select one</option>
+    <label for="cars">Choose one or more cars:</label><br>
+    <select  v-model="carsSelected" id="cars" multiple>
       <option>Volvo</option>
       <option>Saab</option>
       <option>Opel</option>
       <option>Audi</option>
+      <option>Kia</option>
     </select>
-    <br><br>
-    <input type="submit" value="Submit">
+    <button type="submit">Submit</button>
   </form>
   <div>
     <h3>Submitted answer:</h3>
@@ -22,14 +22,14 @@
 export default {
   data() {
     return {
-      carSelected: '',
+      carsSelected: [],
       inpValSubmitted: 'Not submitted yet'
     }
   },
   methods: {
     registerAnswer() {
-      if(this.carSelected) {
-        this.inpValSubmitted = this.carSelected;
+      if (this.carsSelected) {
+        this.inpValSubmitted = this.carsSelected;
       }
     }
   }
@@ -44,18 +44,23 @@ export default {
     margin-top: 20px;
     display: inline-block;
   }
-  button {
+
+  button, select {
     margin: 10px;
+    display: block;
   }
+
   label {
     width: 80px;
     padding: 5px;
   }
+
   label:hover {
     cursor: pointer;
     background-color: rgb(211, 244, 211);
     border-radius: 5px;
   }
+
   #pAnswer {
     background-color: lightgreen;
     padding: 5px;
