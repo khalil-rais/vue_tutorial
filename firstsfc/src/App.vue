@@ -27,26 +27,27 @@ export default {
 </script>
 
 <style>
-  .v-enter-from {
-    opacity: 0;
-    translate: -100px 0;
+  .v-enter-active {
+    background-color: lightgreen;
+    animation: added 1s;
   }
-  .v-enter-to {
-    opacity: 1;
-    translate: 0 0;
+  .v-leave-active {
+    background-color: lightcoral;
+    animation: added 1s reverse;
   }
-  .v-leave-from {
-    opacity: 1;
-    translate: 0 0;
-  }
-  .v-leave-to {
-    opacity: 0;
-    translate: 100px 0;
+  @keyframes added {
+    from {
+      opacity: 0;
+      translate: -100px 0;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
   }
   p {
-    background-color: lightgreen;
     display: inline-block;
     padding: 10px;
-    transition: all 0.5s;
+    border: dashed black 1px;
   }
 </style>
