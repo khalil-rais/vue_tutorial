@@ -1,12 +1,12 @@
 <template>
-  <h1>JavaScript Transition Hooks</h1>
-  <p>This code hooks into "after-enter" so that after the initial animation is done, a method runs that displays a red div.</p>
-  <button @click="pVisible=true">Create p-tag!</button><br>
-  <Transition @after-enter="onAfterEnter">
-    <p v-show="pVisible" id="p1">Hello World!</p>
+  <h1>The 'enter-cancelled' Event</h1>
+  <p>Click the toggle button again before the enter animation is finished to trigger the 'enter-cancelled' event.</p>
+  <button @click="pVisible=!pVisible">Toggle</button><br>
+  <Transition @enter-cancelled="onEnterCancelled">
+    <p v-if="pVisible" id="p1">Hello World!</p>
   </Transition>
   <br>
-  <div v-show="divVisible">This appears after the "enter-active" phase of the transition.</div>
+  <div v-if="divVisible">You interrupted the "enter-active" transition.</div>
 </template>
 
 <script>
@@ -18,7 +18,7 @@ export default {
     }
   },
   methods: {
-    onAfterEnter() {
+    onEnterCancelled() {
       this.divVisible = true;
     }
   }
@@ -27,9 +27,8 @@ export default {
 
 <style scoped>
   .v-enter-active {
-    animation: swirlAdded 1s;
+    animation: swirlAdded 2s;
   }
-
   @keyframes swirlAdded {
     from {
       opacity: 0;
@@ -38,21 +37,18 @@ export default {
     }
     to {
       opacity: 1;
-      rotate: 360deg;
+      rotate: 720deg;
       scale: 1;
     }
   }
-
   #p1, div {
     display: inline-block;
     padding: 10px;
     border: dashed black 1px;
   }
-
   #p1 {
     background-color: lightgreen;
   }
-
   div {
     background-color: lightcoral;
   }
