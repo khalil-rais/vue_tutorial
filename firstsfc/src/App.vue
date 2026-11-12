@@ -1,9 +1,9 @@
 <template>
-  <h1>Transition Between Elements</h1>
+  <h1>mode="out-in"</h1>
   <p>Click the button to get a new image.</p>
-  <p>The new image is added before the previous is removed. We will fix this in the next example with mode="out-in".</p>
-  <button @click="newImg">Next image</button><br>
-  <Transition>
+  <p>With mode="out-in", the next image is not added until the current image is removed. Another difference from the previous example, is that here we use computed prop instead of a method.</p>
+  <button @click="indexNbr++">Next image</button><br>
+  <Transition mode="out-in">
     <img src="/img_pizza.svg" v-if="imgActive === 'pizza'">
     <img src="/img_apple.svg" v-else-if="imgActive === 'apple'">
     <img src="/img_cake.svg" v-else-if="imgActive === 'cake'">
@@ -16,18 +16,16 @@
 export default {
   data() {
     return {
-      imgActive: 'pizza',
       imgs: ['pizza', 'apple', 'cake', 'fish', 'rice'],
       indexNbr: 0
     }
   },
-  methods: {
-    newImg() {
-      this.indexNbr++;
+  computed: {
+    imgActive() {
       if(this.indexNbr >= this.imgs.length) {
         this.indexNbr = 0;
       }
-      this.imgActive = this.imgs[this.indexNbr];
+      return this.imgs[this.indexNbr];
     }
   }
 }
@@ -35,10 +33,10 @@ export default {
 
 <style>
   .v-enter-active {
-    animation: swirlAdded 1s;
+    animation: swirlAdded 0.7s;
   }
   .v-leave-active {
-    animation: swirlAdded 1s reverse;
+    animation: swirlAdded 0.7s reverse;
   }
   @keyframes swirlAdded {
     from {
