@@ -27,16 +27,26 @@ export default {
 </script>
 
 <style>
+  .v-enter-from {
+    opacity: 0;
+    translate: -100px 0;
+  }
+  .v-enter-to {
+    opacity: 1;
+    translate: 0 0;
+  }
   .v-leave-from {
     opacity: 1;
+    translate: 0 0;
   }
   .v-leave-to {
     opacity: 0;
+    translate: 100px 0;
   }
   p {
     background-color: lightgreen;
     display: inline-block;
     padding: 10px;
-    transition: opacity 0.5s;
+    transition: all 0.5s;
   }
 </style>
