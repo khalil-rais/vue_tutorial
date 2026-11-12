@@ -1,20 +1,16 @@
 <template>
-  <h1>Checkbox Inputs in Vue</h1>
+  <h1>Drop-down List in Vue</h1>
   <form @submit.prevent="registerAnswer">
-    <p>What kinds of food do you like?</p>
-    <label>
-      <input type="checkbox" v-model="likeFoods" value="Pizza"> Pizza
-    </label>
-    <label>
-      <input type="checkbox" v-model="likeFoods" value="Rice"> Rice
-    </label>
-    <label>
-      <input type="checkbox" v-model="likeFoods" value="Fish"> Fish
-    </label>
-    <label>
-      <input type="checkbox" v-model="likeFoods" value="Salad"> Salad
-    </label>
-    <button type="submit">Submit</button>
+    <label for="cars">Choose a car:</label>
+    <select  v-model="carSelected" id="cars">
+      <option disabled value="">Please select one</option>
+      <option>Volvo</option>
+      <option>Saab</option>
+      <option>Opel</option>
+      <option>Audi</option>
+    </select>
+    <br><br>
+    <input type="submit" value="Submit">
   </form>
   <div>
     <h3>Submitted answer:</h3>
@@ -26,13 +22,15 @@
 export default {
   data() {
     return {
-      likeFoods: [],
+      carSelected: '',
       inpValSubmitted: 'Not submitted yet'
     }
   },
   methods: {
     registerAnswer() {
-      this.inpValSubmitted = this.likeFoods;
+      if(this.carSelected) {
+        this.inpValSubmitted = this.carSelected;
+      }
     }
   }
 }
@@ -50,7 +48,6 @@ export default {
     margin: 10px;
   }
   label {
-    display: block;
     width: 80px;
     padding: 5px;
   }
