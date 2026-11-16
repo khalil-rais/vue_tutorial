@@ -1,11 +1,11 @@
 <template>
   <h2>Example $data Object</h2>
-  <p>Using the $data object to change the color data property inside the Vue instance when the DIV box is clicked.</p>
+  <p>Using the $data object to change the color data property inside the Vue instance.</p>
   <div
-      v-bind:style="{backgroundColor:$data.color}"
-      v-on:click="changeColor"
+      v-on:click="$data.color+=100"
+      v-bind:style="{backgroundColor:'hsl('+$data.color+',80%,80%)'}"
   >
-    <p>Click me</p>
+    <p>Click here</p>
   </div>
 </template>
 
@@ -13,12 +13,7 @@
 export default {
   data() {
     return {
-      color: 'lightgreen'
-    }
-  },
-  methods: {
-    changeColor() {
-      this.$data.color = 'pink';
+      color: 100
     }
   }
 }
@@ -29,7 +24,7 @@ export default {
     border: solid black 1px;
     width: 100px;
     cursor: pointer;
+    padding: 25px 0;
     text-align: center;
-    padding: 20px 0;
   }
 </style>
