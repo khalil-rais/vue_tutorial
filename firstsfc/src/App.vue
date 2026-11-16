@@ -1,16 +1,27 @@
 <template>
-  <h1>App.vue</h1>
-  <p>The component has two slots, but the 'topSlot' is not used by the parent.</p>
-  <slot-comp>
-    <!-- <template v-slot:topSlot>Content for 'bottomSlot'</template> -->
-    <template v-slot:bottomSlot>Content for 'bottomSlot'</template>
-  </slot-comp>
+  <h2>Example $emit() Method</h2>
+  <p>Custom events received from child component:</p>
+  <p id="pElMsg">{{ message }}</p>
+  <child-comp v-on:custom-event="this.message+=' Yes?'" />
 </template>
 
-<script></script>
+<script>
+export default {
+  data() {
+    return {
+      message: ' '
+    }
+  }
+}
+</script>
 
 <style>
-  #app {
-    width: 300px;
-  }
+#pElMsg {
+  background-color: lightgreen;
+  padding: 10px;
+  margin: 0;
+  max-width: 350px;
+  display: inline-block;
+  font-family: 'Courier New', Courier, monospace;
+}
 </style>

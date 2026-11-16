@@ -1,8 +1,8 @@
 import { createApp } from 'vue'
 
 import App from './App.vue'
-import SlotComp from './components/SlotComp.vue'
+import ChildComp from './components/ChildComp.vue'
 
 const app = createApp(App)
-app.component('slot-comp', SlotComp)
+app.component('child-comp', ChildComp)
 app.mount('#app')
