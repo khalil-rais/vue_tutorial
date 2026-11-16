@@ -1,33 +1,27 @@
 <template>
   <h2>Example $emit() Method</h2>
-  <p>Ratings received from child component:</p>
-  <ul id="ulElRatings">
-    <li v-for="x in ratings">{{ x }}</li>
-  </ul>
-  <child-comp v-on:message-sent="receiveEmit" />
+  <p>Custom events received from child component:</p>
+  <p id="pElMsg">{{ message }}</p>
+  <child-comp v-on:custom-event="this.message+=' Yes?'" />
 </template>
 
 <script>
 export default {
   data() {
     return {
-      ratings: ['Hairdrier, rating: 7']
-    }
-  },
-  methods: {
-    receiveEmit(name, rating) {
-      const item = name + ', rating: ' + rating;
-      this.ratings.push(item);
+      message: ' '
     }
   }
 }
 </script>
 
 <style>
-  #ulElRatings {
+  #pElMsg {
     background-color: lightgreen;
-    padding: 20px;
-    max-width: 300px;
+    padding: 10px;
+    margin: 0;
+    max-width: 350px;
+    display: inline-block;
     font-family: 'Courier New', Courier, monospace;
   }
 </style>
