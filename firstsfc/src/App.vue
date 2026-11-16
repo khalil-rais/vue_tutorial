@@ -1,18 +1,23 @@
 <template>
-  <h2>Example $props Object</h2>
-  <p>
-    Bag weight: <br>
-    <input type="range" v-model="weight" min="0" max="20"> {{ weight }} kg
-  </p>
-  <info-box v-bind:bag-weight=weight />
+  <h1>Example</h1>
+  <p>Click the button to put "Hello!" as the text in the green p element.</p>
+  <button @click="changeVal">Change Text</button><br>
+  <p ref="pEl" id="pEl">This is the initial text</p>
 </template>
 
 <script>
 export default {
-  data() {
-    return {
-      weight: 4
+  methods: {
+    changeVal() {
+      this.$refs.pEl.innerHTML = "Hello!";
     }
   }
-}
+};
 </script>
+
+<style>
+#pEl {
+  background-color: lightgreen;
+  display: inline-block;
+}
+</style>
