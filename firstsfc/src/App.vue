@@ -1,8 +1,8 @@
 <template>
   <h2>Example $emit() Method</h2>
-  <p>Custom events received from child component:</p>
+  <p>Message received from child component:</p>
   <p id="pElMsg">{{ message }}</p>
-  <child-comp v-on:custom-event="this.message+=' Yes?'" />
+  <child-comp v-on:message-sent="receiveEmit" />
 </template>
 
 <script>
@@ -10,6 +10,11 @@ export default {
   data() {
     return {
       message: ' '
+    }
+  },
+  methods: {
+    receiveEmit(msg) {
+      this.message = msg;
     }
   }
 }
@@ -23,5 +28,6 @@ export default {
   max-width: 350px;
   display: inline-block;
   font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
 }
 </style>
