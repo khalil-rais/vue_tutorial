@@ -1,39 +1,15 @@
 <template>
   <div>
-    <h3>InfoBox.vue</h3>
-    <p>The $props object is used in a computed value to create a message based on the weight of the bag:</p>
-    <span>{{ this.bagWeightStatus }}</span>
+    <h3>Change Text</h3>
+    <p>Click the button to toggle the text in the PRE tag of the root component.</p>
+    <button v-on:click="this.$root.text='Hello!'">Change text in root</button>
   </div>
 </template>
-
-<script>
-export default {
-  props: [
-    'bagWeight'
-  ],
-  computed: {
-    bagWeightStatus() {
-      if(this.$props.bagWeight>10) {
-        return 'Puh, this bag is heavy!'
-      }
-      else {
-        return 'This bag is not so heavy.'
-      }
-    }
-  }
-}
-</script>
 
 <style scoped>
   div {
     border: solid black 1px;
     padding: 10px;
-    max-width: 350px;
-    margin-top: 20px;
-  }
-  span {
-    background-color: lightgreen;
-    padding: 5px 10px;
-    font-weight: bold;
+    width: 250px;
   }
 </style>

@@ -1,33 +1,23 @@
 <template>
-  <h1>Example</h1>
-  <p>Click the button to reveal the 3rd list element stored as an array element in the $refs object.</p>
-  <button @click="getValue">Get the 3rd list element</button><br>
-  <ul>
-    <li v-for="x in liTexts" ref="liEl">{{ x }}</li>
-  </ul>
-  <pre>{{ thirdEl }}</pre>
+  <h2>Example $root Object</h2>
+  <p>The 'text' data property can be reached and manipulated directly from a child component by the use of the $root object.</p>
+  <pre>{{ text }}</pre>
+  <info-box />
 </template>
 
 <script>
 export default {
   data() {
     return {
-      thirdEl: ' ',
-      liTexts: ['Apple','Banana','Kiwi','Tomato','Lichi']
-    }
-  },
-  methods: {
-    getValue() {
-      this.thirdEl = this.$refs.liEl[2].innerHTML;
-      console.log("this.$refs.liEl = ",this.$refs.liEl);
+      text: 'Initial text in the root component.'
     }
   }
-};
+}
 </script>
 
 <style>
   pre {
     background-color: lightgreen;
-    display: inline-block;
+    padding: 5px;
   }
 </style>
