@@ -1,15 +1,15 @@
 <template>
   <h1>Example</h1>
-  <p ref="p1">Click the button to copy this text into the paragraph below.</p>
-  <button @click="transferText">Transfer text</button>
-  <p ref="p2">...</p>
+  <p>Start writing inside the input element, and the text will be copied into the last paragraph by the use of the '$refs' object.</p>
+  <input ref="inputEl" @input="getRefs" placeholder="Write something..">
+  <p ref="pEl"></p>
 </template>
 
 <script>
 export default {
   methods: {
-    transferText() {
-      this.$refs.p2.innerHTML = this.$refs.p1.innerHTML;
+    getRefs() {
+      this.$refs.pEl.innerHTML = this.$refs.inputEl.value;
     }
   }
 };
