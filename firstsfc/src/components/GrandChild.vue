@@ -1,29 +1,16 @@
 <template>
   <div>
     <h4>Grand Child Component</h4>
-    <p v-if="$props.bagOwner">Your name is <span>{{ $props.bagOwner }}</span>.</p>
-    <p v-if="$props.bagWeight">Your bag weighs <span>{{ $props.bagWeight }}</span> kg.</p>
+    <p>Click the button to toggle the color of the P tag in the root component.</p>
+    <button v-on:click="this.$root.color='lightgreen'">Change color in root</button>
   </div>
 </template>
-
-<script>
-export default {
-  props: [
-    'bagOwner',
-    'bagWeight'
-  ]
-}
-</script>
 
 <style scoped>
   div {
     border: solid black 1px;
     padding: 10px;
-    max-width: 250px;
+    width: 100%;
     box-sizing: border-box;
-  }
-  span {
-    background-color: lightgreen;
-    padding: 0 10px;
   }
 </style>
