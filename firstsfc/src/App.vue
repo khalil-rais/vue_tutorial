@@ -1,16 +1,33 @@
 <template>
   <h1>Example</h1>
-  <p>Start writing inside the input element, and the text will be copied into the last paragraph by the use of the '$refs' object.</p>
-  <input ref="inputEl" @input="getRefs" placeholder="Write something..">
-  <p ref="pEl"></p>
+  <p>Click the button to reveal the 3rd list element stored as an array element in the $refs object.</p>
+  <button @click="getValue">Get the 3rd list element</button><br>
+  <ul>
+    <li v-for="x in liTexts" ref="liEl">{{ x }}</li>
+  </ul>
+  <pre>{{ thirdEl }}</pre>
 </template>
 
 <script>
 export default {
+  data() {
+    return {
+      thirdEl: ' ',
+      liTexts: ['Apple','Banana','Kiwi','Tomato','Lichi']
+    }
+  },
   methods: {
-    getRefs() {
-      this.$refs.pEl.innerHTML = this.$refs.inputEl.value;
+    getValue() {
+      this.thirdEl = this.$refs.liEl[2].innerHTML;
+      console.log("this.$refs.liEl = ",this.$refs.liEl);
     }
   }
 };
 </script>
+
+<style>
+  pre {
+    background-color: lightgreen;
+    display: inline-block;
+  }
+</style>
