@@ -1,9 +1,10 @@
 <template>
   <div>
     <h3>ChildComp.vue</h3>
-    <p>Write something, and send the message up to the parent component using the $emit() method.</p>
-    <input type="text" v-model="message" placeholder="write something..">
-    <button v-on:click="send">Send</button>
+    <p>Rate a product:</p>
+    <input type="text" v-model="productName" placeholder="Product name.." ref="inpName">
+    <input type="number" v-model="productRating" placeholder="Rating 1 to 10..">
+    <button v-on:click="send">Register</button>
   </div>
 </template>
 
@@ -11,13 +12,20 @@
 export default {
   data() {
     return {
-      message: null
+      productName: null,
+      productRating: null
     }
   },
   methods: {
     send() {
-      this.$emit('message-sent',this.message);
+      this.$emit('message-sent', this.productName, this.productRating);
+      this.productName = null;
+      this.productRating = null;
+      this.$refs.inpName.focus();
     }
+  },
+  mounted() {
+    this.$refs.inpName.focus();
   }
 }
 </script>
@@ -29,6 +37,7 @@ export default {
     max-width: 350px;
     margin-top: 20px;
   }
+
   input {
     display: block;
     margin-bottom: 15px;
