@@ -1,34 +1,15 @@
 <template>
-  <h3>Tigers</h3>
-  <img src="/img_tiger_small.jpg" alt="tiger">
-  <p v-bind="$attrs">Tigers eat meat and not plants, so they are called carnivores.</p>
-  <hr>
-  <p><strong>Below is the content of the $attrs object:</strong></p>
-  <pre>{{ attrsObject }}</pre>
+  <div>
+    <h3>Change Text</h3>
+    <p>Click the button to toggle the text in the PRE tag of the parent component.</p>
+    <button v-on:click="this.$parent.text='Hello!'">Change text in parent</button>
+  </div>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      attrsObject: null
-    }
-  },
-  mounted() {
-    console.log(this.$attrs);
-    this.attrsObject = this.$attrs;
-  }
-}
-</script>
-
-<style>
-  #pink {
-    background-color: pink;
-    border-radius: 15px;
+<style scoped>
+  div {
+    border: solid black 1px;
     padding: 10px;
-  }
-  img {
-    width: 100%;
-    border-radius: 15px;
+    width: 250px;
   }
 </style>
