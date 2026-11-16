@@ -1,7 +1,7 @@
 <template>
-  <div>
+  <div ref="rootDiv">
     <h2>Example $el Object</h2>
-    <p>Using the $el object to change the background color root DIV tag.</p>
+    <p>It is recommended, and more consistent, to use the ref attribute instead of the $el object to change the background color root DIV tag.</p>
     <button v-on:click="changeColor">Click here</button>
   </div>
 </template>
@@ -10,7 +10,7 @@
 export default {
   methods: {
     changeColor() {
-      this.$el.style.backgroundColor = 'lightgreen';
+      this.$refs.rootDiv.style.backgroundColor = 'lightgreen';
     }
   }
 }
