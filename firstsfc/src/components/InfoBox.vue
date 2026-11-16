@@ -1,8 +1,9 @@
 <template>
   <div>
-    <h3>Change Text</h3>
-    <p>Click the button to toggle the text in the PRE tag of the parent component.</p>
-    <button v-on:click="this.$parent.text='Hello!'">Change text in parent</button>
+    <h3>Toggle Color</h3>
+    <p>Click the button to toggle the color in the P tag of the parent component.</p>
+    <button v-on:click="this.$parent.toggleColor">Toggle</button>
+    <p>The 'toggleColor' method is also in the parent component.</p>
   </div>
 </template>
 
