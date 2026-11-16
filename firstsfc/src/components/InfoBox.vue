@@ -1,16 +1,29 @@
 <template>
   <div>
-    <h3>Toggle Color</h3>
-    <p>Click the button to toggle the color in the P tag of the parent component.</p>
-    <button v-on:click="this.$parent.toggleColor">Toggle</button>
-    <p>The 'toggleColor' method is also in the parent component.</p>
+    <h3>Received Props</h3>
+    <p>This is the $props object:</p>
+    <pre>{{ this.$props }}</pre>
   </div>
 </template>
+
+<script>
+export default {
+  props: [
+    'bagOwner',
+    'bagWeight'
+  ]
+}
+</script>
 
 <style scoped>
   div {
     border: solid black 1px;
     padding: 10px;
-    width: 250px;
+    max-width: 250px;
+    margin-top: 20px;
+  }
+  pre {
+    background-color: lightgreen;
+    font-size: large;
   }
 </style>

@@ -1,26 +1,17 @@
 <template>
-  <h2>Example $parent Object</h2>
-  <p v-bind:style="{ backgroundColor: color }">The method that changes color can be reached directly from the child component by the use of the $parent object.</p>
-  <div>
-    <info-box />
-  </div>
+  <h2>Example $props Object</h2>
+  <p><input type="text" v-model="name" placeholder="Your name here.."></p>
+  <p><input type="number" v-model="weight" placeholder="Bag weight.."> kg</p>
+  <info-box v-bind:bag-owner=name v-bind:bag-weight=weight />
 </template>
 
 <script>
 export default {
   data() {
     return {
-      color: 'lightgreen'
-    }
-  },
-  methods: {
-    toggleColor() {
-      if (this.color === 'lightgreen') {
-        this.color = 'pink'
-      } else {
-        this.color = 'lightgreen'
-      }
+      name: null,
+      weight: null
     }
   }
 }
-</script>
+</script> 
