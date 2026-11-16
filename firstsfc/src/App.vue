@@ -1,20 +1,35 @@
 <template>
-  <h2>Example $attrs Object</h2>
-  <p>There are four elements on the root level of the component.</p>
-  <p>The v-bind="$attrs" adds the "pink" id, and title fallthrough attributes to the p-tag.</p>
-  <p>(The title attribute creates a tooltip text when the mouse pointer hovers for a second or so over the pink p tag.)</p>
-  <div>
-    <info-box
-        id="pink"
-        title="This is the title"
-    />
+  <h2>Example $data Object</h2>
+  <p>Using the $data object to change the color data property inside the Vue instance when the DIV box is clicked.</p>
+  <div
+      v-bind:style="{backgroundColor:$data.color}"
+      v-on:click="changeColor"
+  >
+    <p>Click me</p>
   </div>
 </template>
+
+<script>
+export default {
+  data() {
+    return {
+      color: 'lightgreen'
+    }
+  },
+  methods: {
+    changeColor() {
+      this.$data.color = 'pink';
+    }
+  }
+}
+</script>
 
 <style scoped>
   div {
     border: solid black 1px;
-    padding: 0 10px;
-    width: 250px;
+    width: 100px;
+    cursor: pointer;
+    text-align: center;
+    padding: 20px 0;
   }
 </style>
