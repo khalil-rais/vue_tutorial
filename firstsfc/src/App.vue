@@ -1,15 +1,16 @@
 <template>
-  <h2>Example $root Object</h2>
-  <p v-bind:style="{ backgroundColor: color }">The 'color' data property can be reached and manipulated directly from a child component, even far down the component tree structure, by the use of the $root object.</p>
-  <info-box />
+  <h1>App.vue</h1>
+  <p>The component has two slots, but the 'topSlot' is not used by the parent.</p>
+  <slot-comp>
+    <!-- <template v-slot:topSlot>Content for 'bottomSlot'</template> -->
+    <template v-slot:bottomSlot>Content for 'bottomSlot'</template>
+  </slot-comp>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      color: 'pink'
-    }
+<script></script>
+
+<style>
+  #app {
+    width: 300px;
   }
-}
-</script>
+</style>
