@@ -1,32 +1,17 @@
 <template>
-  <h2>Example $watch() Method</h2>
-  <p>Using a function as the first argument in the watcher to watch for changes in the sum of value A and value B.</p>
-  <div>
-    <p>Register a new country for Stuart to live in:</p>
-    <p>Value A: <input type="range" min="-10" max="20" v-model="inpValA"> {{ inpValA }}</p>
-    <p>Value B: <input type="range" min="-10" max="20" v-model="inpValB"> {{ inpValB }}</p>
-    <ol>
-      <li v-for="x in watchMessages">{{ x }}</li>
-    </ol>
-  </div>
+  <h2>Example v-bind Directive</h2>
+  <p>The v-bind directive connects the style attribute of the DIV element to the 'colorVal' data property.</p>
+  <div v-bind:style="{ backgroundColor: colorVal }">DIV element</div>
+  <p>Use the input type="color" box below to change the color.</p>
+  <p><input type="color" v-model="colorVal"> <pre>colorVal: '{{ colorVal }}'</pre></p>
 </template>
 
 <script>
 export default {
   data() {
     return {
-      inpValA: 2,
-      inpValB: 4,
-      watchMessages: []
+      colorVal: 'lightgreen'
     };
-  },
-  mounted() {
-    this.$watch(
-        ()=> Number(this.inpValA) + Number(this.inpValB),
-        function (newVal,oldVal) {
-          this.watchMessages.push('watcher triggered. A + B = ' + newVal)
-        }
-    );
   }
 };
 </script>
@@ -34,9 +19,13 @@ export default {
 <style scoped>
   div {
     border: solid black 1px;
+    width: 150px;
+    height: 150px;
     padding: 10px;
+    margin: 10px;
   }
-  li {
-    background-color: lightgreen;
+
+  pre {
+    display: inline;
   }
 </style>
