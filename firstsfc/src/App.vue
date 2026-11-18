@@ -1,41 +1,32 @@
 <template>
   <h2>Example $watch() Method</h2>
-  <p>The watcher is set up to watch 'value.country' and will therefore detect when the country is changed inside the 'value' object.</p>
+  <p>Using a function as the first argument in the watcher to watch for changes in the sum of value A and value B.</p>
   <div>
     <p>Register a new country for Stuart to live in:</p>
-    <p><input type="text" v-model="inpVal"></p>
-    <button v-on:click="regHobby">Register</button>
+    <p>Value A: <input type="range" min="-10" max="20" v-model="inpValA"> {{ inpValA }}</p>
+    <p>Value B: <input type="range" min="-10" max="20" v-model="inpValB"> {{ inpValB }}</p>
     <ol>
       <li v-for="x in watchMessages">{{ x }}</li>
     </ol>
   </div>
-  <p>Current 'value' object:</p>
-  <pre>{{ this.value }}</pre>
 </template>
 
 <script>
 export default {
   data() {
     return {
-      inpVal: null,
-      value: {
-        owner: 'Stuart',
-        address: 'Faraway Lane',
-        country: 'Mexico'
-      },
+      inpValA: 2,
+      inpValB: 4,
       watchMessages: []
     };
   },
-  methods: {
-    regHobby() {
-      this.value.country = this.inpVal;
-      this.inpVal = null;
-    }
-  },
   mounted() {
-    this.$watch('value.country', function () {
-      this.watchMessages.push('watcher triggered')
-    });
+    this.$watch(
+        ()=> Number(this.inpValA) + Number(this.inpValB),
+        function (newVal,oldVal) {
+          this.watchMessages.push('watcher triggered. A + B = ' + newVal)
+        }
+    );
   }
 };
 </script>
