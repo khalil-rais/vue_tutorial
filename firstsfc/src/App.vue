@@ -1,31 +1,19 @@
 <template>
   <h2>Example v-bind Directive</h2>
-  <p>The v-bind directive connects the style attribute of the DIV element to the 'colorVal' data property.</p>
-  <div v-bind:style="{ backgroundColor: colorVal }">DIV element</div>
-  <p>Use the input type="color" box below to change the color.</p>
-  <p><input type="color" v-model="colorVal"> <pre>colorVal: '{{ colorVal }}'</pre></p>
+  <p>Two props are sent to the component. We must use v-bind for the prop with 'boolean' data type.</p>
+  <button v-on:click="this.img = !this.img">Toggle 'img' prop value</button> {{ img }}
+  <info-box
+      turtle-text="Turtles can hold their breath for a long time."
+      v-bind:turtle-img="img"
+  />
 </template>
 
 <script>
 export default {
   data() {
     return {
-      colorVal: 'lightgreen'
-    };
+      img: true
+    }
   }
-};
+}
 </script>
-
-<style scoped>
-  div {
-    border: solid black 1px;
-    width: 150px;
-    height: 150px;
-    padding: 10px;
-    margin: 10px;
-  }
-
-  pre {
-    display: inline;
-  }
-</style>
