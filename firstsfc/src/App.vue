@@ -1,44 +1,28 @@
 <template>
   <h2>Example $watch() Method</h2>
-  <p>Register an extra hobby for Stuart. The hobbies are stored in an array inside the 'value' object. The $watch() method
-    is triggered because the 'deep' option is set to 'true' so that the watcher also detects changes further inside the
-    object.</p>
+  <p>With the 'immediate' option set to 'true' the watcher is also triggered right after it is created.</p>
   <div>
-    <p>Register an extra hobby for Stuart:</p>
-    <p><input type="text" ref="inpText"></p>
-    <button v-on:click="regHobby">Register</button>
+    <input type="range" min="0" max="10" v-model="value"> Current value: {{ value }}
+    <p>Messages from the watcher:</p>
     <ol>
       <li v-for="x in watchMessages">{{ x }}</li>
     </ol>
   </div>
-  <p>Current 'value' object:</p>
-  <pre>{{ this.value }}</pre>
 </template>
 
 <script>
 export default {
   data() {
     return {
-      value: {
-        owner: 'Stuart',
-        address: 'Faraway Lane',
-        hobbies: ['Bird watching', 'Trail running']
-      },
+      value: 4,
       watchMessages: []
     };
   },
-  methods: {
-    regHobby() {
-      this.value.hobbies.push(this.$refs.inpText.value);
-      this.$refs.inpText.value = null;
-      this.$refs.inpText.focus();
-    }
-  },
   mounted() {
-    this.$watch('value', function () {
-      this.watchMessages.push('watcher triggered')
+    this.$watch('value', (newVal, oldVal) => {
+      this.watchMessages.push('Old value: '+oldVal+' New value: '+newVal)
     }, {
-      deep: true
+      immediate: true
     });
   }
 };
@@ -50,7 +34,7 @@ export default {
     padding: 10px;
   }
 
-  li {
+  li:first-child {
     background-color: lightgreen;
   }
 </style>
