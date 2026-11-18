@@ -1,19 +1,24 @@
 <template>
-  <h2>Example v-bind Directive</h2>
-  <p>Using the 'v-bind:' shorthand ':'.</p>
-  <button v-on:click="this.img = !this.img">Toggle 'img' prop value</button> {{ img }}
-  <info-box
-      turtle-text="Turtles can hold their breath for a long time."
-      :turtle-img="img"
-  />
+  <p>Using the '.prop' modifier to toggle the 'indeterminate' appearance of the checkbox:</p>
+  <button v-on:click="indetVal = !indetVal">Toggle</button>
+  <p>
+    <input type="checkbox" v-bind:indeterminate.prop="indetVal"> Checkbox
+  </p>
 </template>
 
 <script>
 export default {
   data() {
     return {
-      img: true
-    }
+      indetVal: false
+    };
   }
-}
+};
 </script>
+
+<style>
+  input {
+    margin: 20px;
+    scale: 2;
+  }
+</style>
