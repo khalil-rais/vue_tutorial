@@ -1,10 +1,8 @@
 <template>
-  <h2>Example $nextTick() Method</h2>
-  <p>Using "await $nextTick()", the next lines of code will also wait until the 'next tick' happens.
-  </p>
+  <h2>Example $watch() Method</h2>
+  <p>The $watch() method runs the callback function every time a change in the 'value' data property is detected.</p>
   <div>
-    <p ref="messageEl">{{ message }}</p>
-    <button v-on:click.once="updateMsg">Update Message</button>
+    <p><input type="range" min="0" max="10" v-model="value"> Current value: {{ value }}</p>
     <ol>
       <li v-for="x in results">{{ x }}</li>
     </ol>
@@ -15,17 +13,14 @@
 export default {
   data() {
     return {
-      message: '"Initial Message"',
+      value: 4,
       results: []
     };
   },
-  methods: {
-    async updateMsg() {
-      this.message = "Hello! This message is now updated.";
-      this.results.push(this.$refs.messageEl.textContent);
-      await this.$nextTick();
-      this.results.push(this.$refs.messageEl.textContent + ' (after await $nextTick())');
-    }
+  mounted() {
+    this.$watch('value', function () {
+      this.results.push('$watch() method')
+    })
   }
 };
 </script>
