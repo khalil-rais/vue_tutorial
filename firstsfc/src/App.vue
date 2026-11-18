@@ -1,6 +1,6 @@
 <template>
   <h2>Example $watch() Method</h2>
-  <p>The $watch() method runs the callback function every time a change in the 'value' data property is detected.</p>
+  <p>Drag the slider to change the value so that the $watch() method is triggered. The callback function writes a message with the new and old values.</p>
   <div>
     <p><input type="range" min="0" max="10" v-model="value"> Current value: {{ value }}</p>
     <ol>
@@ -18,8 +18,8 @@ export default {
     };
   },
   mounted() {
-    this.$watch('value', function () {
-      this.results.push('$watch() method')
+    this.$watch('value', function(newVal, oldVal) {
+      this.results.push('Old value:' + oldVal + ', new value: ' + newVal)
     })
   }
 };
