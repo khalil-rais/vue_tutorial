@@ -1,8 +1,8 @@
 <template>
-  <p>Using the '.prop' modifier to toggle the 'indeterminate' appearance of the checkbox:</p>
+  <p>Using the '.prop' shorthand so that 'v-bind:indeterminate.prop' becomes '.indeterminate':</p>
   <button v-on:click="indetVal = !indetVal">Toggle</button>
   <p>
-    <input type="checkbox" v-bind:indeterminate.prop="indetVal"> Checkbox
+    <input type="checkbox" .indeterminate="indetVal"> Checkbox
   </p>
 </template>
 
@@ -16,9 +16,9 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
   input {
-    margin: 20px;
+    margin: 10px;
     scale: 2;
   }
 </style>
